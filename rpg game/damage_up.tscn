@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://ckf0lqsd73imp"]
+
+[ext_resource type="Script" uid="uid://snlfhc25qjsk" path="res://damage_up.gd" id="1_oaxxu"]
+[ext_resource type="Texture2D" uid="uid://chmmkp76we2a" path="res://damageupspelll.png" id="2_3qnk8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ky6y1"]
+size = Vector2(125, 114)
+
+[node name="damage up" type="Area2D" unique_id=425478304]
+z_index = 25
+scale = Vector2(3, 3)
+script = ExtResource("1_oaxxu")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=374065800]
+texture_filter = 1
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("2_3qnk8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1396632366]
+position = Vector2(-0.5, 0)
+shape = SubResource("RectangleShape2D_ky6y1")
+
+[node name="equipe" type="Button" parent="." unique_id=2073686444]
+offset_left = -27.0
+offset_top = 21.0
+offset_right = 24.0
+offset_bottom = 52.0
+theme_override_font_sizes/font_size = 16
+text = "Equipe"
+
+[node name="Label" type="Label" parent="equipe" unique_id=958170900]
+layout_mode = 0
+offset_left = -10.000002
+offset_top = -73.0
+offset_right = 67.0
+offset_bottom = -46.333332
+theme_override_font_sizes/font_size = 8
+text = "increases damage by 1
+for 3 turns"
+
+[connection signal="area_exited" from="." to="." method="_on_area_exited"]
+[connection signal="area_shape_entered" from="." to="." method="_on_area_shape_entered"]
+[connection signal="pressed" from="equipe" to="." method="_on_equipe_pressed"]

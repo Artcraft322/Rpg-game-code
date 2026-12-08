@@ -1,13 +1,20 @@
 extends Area2D
 var initiative = 0
+var player_inrange = false
 @export var initiative_bonus = 1
 @export var attack_bonus = 1
 @export var attack_power = 3
-@export var health = 13
+@export var health = 8
+@export var max_health = 8
 @export var armor = 12
 var tilemap = null
 var player = null
 var has_action = false
+var current_cell = null
+var triggered = false
+var enemy = self
+var spawn
+#TODO finish occupied
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -18,26 +25,22 @@ func _ready() -> void:
 	
 	tilemap = get_tree().get_first_node_in_group("path")
 	player = get_tree().get_first_node_in_group("player")
+	spawn = global_position
 
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	
-	if $"/root/Global".in_combat == true: 
+func _process(_delta: float) -> void:
+	current_cell = tilemap.local_to_map(tilemap.to_local(global_position))
+	if $"/root/Global".in_combat && triggered: 
 		await get_tree().process_frame
 		if $"/root/Global".enemy_turn == true && has_action == false: #determines if its his turn
 			has_action = true
 			on_turn()
 			
 	
-	if health <= 0:
-		hide()
-		global_position.x = 1111
-
-
-
-
+	$hp_display.text = str(health) + "hp"
+	
 
 func on_turn():
 	$"/root/Global".assigned_text = " Goblin is thinking"
@@ -46,11 +49,11 @@ func on_turn():
 	var action = 1
 	
 	if health >= 5: #determines if he might dash or not 
-			action = randi_range(1,2)
+			action = randi_range(1,3)
 	else:
-			pass#action = randi_range(1,3)
+			pass#action = randi_range(1,4)
 	
-	if action == 1: #attack action
+	if action == 1 or 2: #attack action
 		var current_path = tilemap.get_path_to_player( global_position ,player.global_position) 
 		var moved = 0
 		
@@ -58,20 +61,25 @@ func on_turn():
 			for size in range(1, current_path.size()):
 				if moved < 6:
 					var next_tile = current_path[size]
-					var targetpos = tilemap.to_global(tilemap.map_to_local(next_tile))
-					global_position = targetpos 
-					print(global_position)
-					await get_tree().create_timer(0.5).timeout #makes the goblin wait half a second before moving
-					moved += 1
+					if $"/root/Global".occupied_cells.has(next_tile):
+						global_position.x -= 95
+						moved += 1
+					else:
+						var targetpos = tilemap.to_global(tilemap.map_to_local(next_tile))
+						global_position = targetpos 
+						print(global_position)
+						await get_tree().create_timer(0.5).timeout #makes the goblin wait half a second before moving
+						moved += 1
 				else:
 					pass
+		$"/root/Global".occupied_cells[current_cell] = true
 		attack()
 		
 		$"/root/Global".enemy_turn = false
 		$"/root/Global".player_turn = true
 		has_action = false
 	
-	elif action == 2: #dodge action
+	elif action == 3: #dodge action
 		armor = 15
 		$"/root/Global".assigned_text = "goblin dodges increasing its armor"
 		
@@ -88,15 +96,31 @@ func cell_center():
 	global_position = centeredpose
 
 func attack():
-	var attack_dice = randi_range(1,20) + attack_bonus
-	if attack_dice >= player.armor:
-		player.health -= attack_power
-		$"/root/Global".assigned_text = " you got hit for " + str(attack_power) + " " + str(player.health) + "hp remaining"
+	if player_inrange:
+		var attack_dice = randi_range(1,20) + attack_bonus
+		if attack_dice >= player.armor:
+			player.health -= attack_power
+			$"/root/Global".assigned_text = " you got hit by the goblin's dagger "
+		else:
+			$"/root/Global".assigned_text = "goblin missed"
 	else:
-		$"/root/Global".assigned_text = "goblin missed"
-
-func _on_area_2d_area_shape_entered(area_rid: RID, area: Area2D, area_shape_index: int, local_shape_index: int) -> void:
-	if area.is_in_group("player") && $"/root/Global".in_combat == false:
+		$"/root/Global".assigned_text = "You are out of the goblin's range"
+	
+func _on_area_2d_area_shape_entered(_area_rid: RID, area: Area2D, _area_shape_index: int, _local_shape_index: int) -> void:
+	if area.is_in_group("player") && triggered == false:
 		$"/root/Global".in_combat = true
+		triggered = true
 		initiative = randi_range(1,20) + initiative_bonus
 		$"/root/Global".enemy_init = initiative
+		$"/root/Global".enemies.append(enemy)
+		
+
+
+func _on_attackrange_area_shape_entered(_area_rid: RID, area: Area2D, _area_shape_index: int, _local_shape_index: int) -> void:
+	if area.is_in_group("player"):
+		player_inrange = true
+
+
+func _on_attackrange_area_shape_exited(_area_rid: RID, area: Area2D, _area_shape_index: int, _local_shape_index: int) -> void:
+	if area.is_in_group("player"):
+		player_inrange = false

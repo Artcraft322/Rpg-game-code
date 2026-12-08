@@ -26,5 +26,5 @@ func get_path_to_player(enemy_global_pos : Vector2, player_global_pos : Vector2)
 	
 	return[]
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	pass

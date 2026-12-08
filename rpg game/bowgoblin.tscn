@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://b3rkxbdymqmfi"]
+
+[ext_resource type="Script" uid="uid://cf42beayu6lyt" path="res://bowgoblin.gd" id="1_5plyb"]
+[ext_resource type="Texture2D" uid="uid://cf6n83a5f5jmg" path="res://goblin_bow.png" id="2_5st76"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ky6y1"]
+size = Vector2(50, 84)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sjttf"]
+size = Vector2(690, 735)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_epmtf"]
+size = Vector2(687, 734)
+
+[node name="Bow gobliin" type="Area2D" unique_id=1634347392 groups=["enemy", "goblin"]]
+script = ExtResource("1_5plyb")
+attack_bonus = 3
+attack_power = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1179120259]
+texture_filter = 1
+position = Vector2(2.000001, 1.9073486e-06)
+scale = Vector2(6.8125005, 6.4375005)
+texture = ExtResource("2_5st76")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1932999283]
+position = Vector2(-1, 1)
+shape = SubResource("RectangleShape2D_ky6y1")
+
+[node name="Area2D" type="Area2D" parent="CollisionShape2D" unique_id=2107010828]
+
+[node name="detection range" type="CollisionShape2D" parent="CollisionShape2D/Area2D" unique_id=181696658]
+position = Vector2(19, 12)
+shape = SubResource("RectangleShape2D_sjttf")
+
+[node name="attackrange" type="Area2D" parent="." unique_id=1597014849]
+
+[node name="attack_range" type="CollisionShape2D" parent="attackrange" unique_id=634492670]
+position = Vector2(17.5, 13)
+shape = SubResource("RectangleShape2D_epmtf")
+
+[node name="hp_display" type="Label" parent="." unique_id=1620990743]
+offset_left = -23.0
+offset_top = -78.0
+offset_right = 40.0
+offset_bottom = -20.0
+theme_override_font_sizes/font_size = 24
+text = "8 hp"
+
+[connection signal="area_shape_entered" from="CollisionShape2D/Area2D" to="." method="_on_area_2d_area_shape_entered"]
+[connection signal="area_shape_entered" from="attackrange" to="." method="_on_attackrange_area_shape_entered"]
+[connection signal="area_shape_exited" from="attackrange" to="." method="_on_attackrange_area_shape_exited"]

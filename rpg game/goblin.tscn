@@ -9,23 +9,42 @@ size = Vector2(50, 84)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sjttf"]
 size = Vector2(690, 735)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_epmtf"]
+size = Vector2(262, 258)
+
 [node name="goblin" type="Area2D" unique_id=1634347392 groups=["enemy", "goblin"]]
 script = ExtResource("1_u6mjv")
+attack_power = 2
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1179120259]
 texture_filter = 1
-position = Vector2(-17.8125, -17.312498)
-scale = Vector2(6.0234375, 6.085937)
+position = Vector2(2.000001, 1.9073486e-06)
+scale = Vector2(6.8125005, 6.4375005)
 texture = ExtResource("1_dl46o")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1932999283]
-position = Vector2(-17, -11)
+position = Vector2(-1, 1)
 shape = SubResource("RectangleShape2D_ky6y1")
 
 [node name="Area2D" type="Area2D" parent="CollisionShape2D" unique_id=2107010828]
 
 [node name="detection range" type="CollisionShape2D" parent="CollisionShape2D/Area2D" unique_id=181696658]
-position = Vector2(-1, 0.5)
+position = Vector2(19, 12)
 shape = SubResource("RectangleShape2D_sjttf")
 
+[node name="attackrange" type="Area2D" parent="." unique_id=1597014849]
+
+[node name="attack_range" type="CollisionShape2D" parent="attackrange" unique_id=634492670]
+shape = SubResource("RectangleShape2D_epmtf")
+
+[node name="hp_display" type="Label" parent="." unique_id=1620990743]
+offset_left = -23.0
+offset_top = -78.0
+offset_right = 40.0
+offset_bottom = -20.0
+theme_override_font_sizes/font_size = 24
+text = "13 hp"
+
 [connection signal="area_shape_entered" from="CollisionShape2D/Area2D" to="." method="_on_area_2d_area_shape_entered"]
+[connection signal="area_shape_entered" from="attackrange" to="." method="_on_attackrange_area_shape_entered"]
+[connection signal="area_shape_exited" from="attackrange" to="." method="_on_attackrange_area_shape_exited"]

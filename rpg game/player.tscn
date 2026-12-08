@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://d30ebo7uakvax"]
+
+[ext_resource type="Script" uid="uid://bqlp5lgb4d5h7" path="res://player.gd" id="1_ij6vw"]
+[ext_resource type="Texture2D" uid="uid://b5cenognt4rbc" path="res://Knight.png" id="2_ghijl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sjttf"]
+size = Vector2(284, 301)
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_onrkg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ky6y1"]
+size = Vector2(95, 136)
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_ky6y1"]
+
+[node name="player" type="Area2D" unique_id=1452313128 groups=["player"]]
+script = ExtResource("1_ij6vw")
+armor = 14
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=982283665]
+texture_filter = 1
+position = Vector2(14, 0)
+scale = Vector2(8.8125, 8.124999)
+texture = ExtResource("2_ghijl")
+
+[node name="attack" type="Area2D" parent="." unique_id=451524317]
+
+[node name="attack_radius" type="CollisionShape2D" parent="attack" unique_id=2094758447]
+position = Vector2(1, 0)
+shape = SubResource("RectangleShape2D_sjttf")
+
+[node name="Deathscreen" type="Node2D" parent="." unique_id=70743375]
+process_mode = 2
+visible = false
+z_index = 92
+
+[node name="Sprite2D" type="Sprite2D" parent="Deathscreen" unique_id=782686329]
+modulate = Color(0.27752772, 0.27752772, 0.27752772, 1)
+z_index = -4
+position = Vector2(29.99997, 7)
+scale = Vector2(1275.9999, 1238)
+texture = SubResource("CanvasTexture_onrkg")
+
+[node name="Label" type="Label" parent="Deathscreen" unique_id=1056223385]
+offset_left = -229.0
+offset_top = -233.0
+offset_right = 272.0
+offset_bottom = -58.0
+theme_override_colors/font_color = Color(0.73120034, 0, 0.13314849, 1)
+theme_override_font_sizes/font_size = 128
+text = "You ded"
+
+[node name="Retry" type="Button" parent="Deathscreen" unique_id=1980165235]
+offset_left = -181.0
+offset_top = 129.0
+offset_right = 198.0
+offset_bottom = 251.0
+theme_override_font_sizes/font_size = 48
+text = "retry"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1625573615]
+position = Vector2(-1.5, -5)
+shape = SubResource("RectangleShape2D_ky6y1")
+
+[node name="spellslot" type="Node2D" parent="." unique_id=439525971]
+position = Vector2(481, 436)
+
+[node name="Sprite2D" type="Sprite2D" parent="spellslot" unique_id=833972847]
+modulate = Color(0.500095, 0.50009507, 0.500095, 1)
+z_index = 11
+scale = Vector2(150, 150)
+texture = SubResource("CanvasTexture_ky6y1")
+
+[connection signal="area_shape_entered" from="attack" to="." method="_on_attack_area_shape_entered"]
+[connection signal="area_shape_exited" from="attack" to="." method="_on_attack_area_shape_exited"]
+[connection signal="pressed" from="Deathscreen/Retry" to="." method="_on_retry_pressed"]

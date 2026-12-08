@@ -6,6 +6,7 @@ var initiated = false # if the turn order has been determined
 @export var attack_damage = 3  #determines how much damage the players attacks will do to the enemy if the attack hits
 const speed = 95
 @export var health = 10 
+@export var max_health = 10
 @export var armor = 12
 var move_speed = 6
 var moved = 0
@@ -13,23 +14,27 @@ var action = false
 var is_enemy_in_attack = false
 var enemy_in_attack = null
 var tilemap = null
+var last_respawn: Vector2 
+var equiped_spell: Node2D = null
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	tilemap = get_tree().get_first_node_in_group("path")
 	cell_center()
+	$Deathscreen.hide()
+	last_respawn = global_position
 
 
  
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	#mouvement variables
 	var move_right = Input.is_action_just_pressed("Move_right") 
 	var move_left = Input.is_action_just_pressed("Move_left")
 	var move_up = Input.is_action_just_pressed("Move_up")
 	var move_down = Input.is_action_just_pressed("Move_down")
-	
-	if health <= 0:
-		pass
+	if equiped_spell != null:
+		equiped_spell.global_position = $spellslot.global_position
 	
 	
 	# mouvement and limited mouvement in combat
@@ -67,8 +72,16 @@ func _process(delta: float) -> void:
 		initiated = true
 		$"/root/Global".player_init = initiative
 	
+	
 	if $"/root/Global".in_combat && initiated && $"/root/Global".player_turn:
 		on_turn()
+	
+	if $"/root/Global".in_combat == false:
+		initiated = false
+		initiative = 0
+	if health <= 0:
+		$Deathscreen.show()
+		get_tree().paused = true
 
 
 
@@ -77,9 +90,18 @@ func on_turn():
 	var dash = Input.is_action_just_pressed("dash")
 	var attack = Input.is_action_just_pressed("attack")
 	var dodge = Input.is_action_just_pressed("dodge")
+	var use_spell = Input.is_action_just_pressed("spell")
 	var end = Input.is_action_just_pressed("end_turn")
-	
 	if action == false:
+		
+		if use_spell && equiped_spell != null:
+			if equiped_spell.total_uses > equiped_spell.used:
+				equiped_spell.using = true
+				action = true
+			else:
+				$"/root/Global".assigned_text = "no uses left"
+		elif use_spell:
+			$"/root/Global".assigned_text = "no spell"
 		
 		if dash: #increase mouvement if dodging
 			
@@ -88,7 +110,7 @@ func on_turn():
 			$"/root/Global".assigned_text = "mouvement speed now 12 for this turn"
 		elif attack:
 			if is_enemy_in_attack == true:
-				attack()
+				attackfunc()
 				
 			else:
 				$"/root/Global".assigned_text = "no one in range"
@@ -99,6 +121,7 @@ func on_turn():
 			
 			$"/root/Global".assigned_text = "armor increased for this turn"
 	if end:
+		
 		$"/root/Global".player_turn = false
 		$"/root/Global".enemy_turn = true
 		action = false
@@ -109,30 +132,40 @@ func on_turn():
 	
 	
 
-func attack():
+func attackfunc():
 	var attack_power = randi_range(1, 20) + attack_bonus
 	
 	
 	if attack_power >= enemy_in_attack.armor:
 		enemy_in_attack.health -= attack_damage
-		print(enemy_in_attack.health)
 		$"/root/Global".assigned_text = "hit for " + str(attack_power) + " " + str(enemy_in_attack.health) + "hp remaining"
 	else:
 		$"/root/Global".assigned_text = "miss for " + str(attack_power)
 	
 	
 
-func _on_attack_area_shape_entered(area_rid: RID, area: Area2D, area_shape_index: int, local_shape_index: int) -> void:
+func _on_attack_area_shape_entered(_area_rid: RID, area: Area2D, _area_shape_index: int, _local_shape_index: int) -> void:
 	if area.is_in_group("enemy"):
 		is_enemy_in_attack = true
 		enemy_in_attack = area
 
-func _on_attack_area_shape_exited(area_rid: RID, area: Area2D, area_shape_index: int, local_shape_index: int) -> void:
-	if area.is_in_group("enemy"):
-		is_enemy_in_attack = false
+func _on_attack_area_shape_exited(_area_rid: RID, area: Area2D, _area_shape_index: int, _local_shape_index: int) -> void:
+	if area != null:
+		if area.is_in_group("enemy"):
+			is_enemy_in_attack = false
 
 func cell_center():
 	var currentpos: Vector2i = tilemap.local_to_map(global_position)
 	var centeredpose: Vector2 = tilemap.to_global(currentpos)
 	
 	global_position = centeredpose
+	
+	
+
+
+func _on_retry_pressed() -> void:
+	get_tree().paused = false
+	$Deathscreen.hide()
+	health = max_health
+	$"/root/Global".reset = true
+	
