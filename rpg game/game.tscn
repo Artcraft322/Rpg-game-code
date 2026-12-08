@@ -107,3 +107,14 @@ position = Vector2(-1782, 489)
 
 [node name="Bow gobliin" parent="." unique_id=1321892244 instance=ExtResource("8_j5wjh")]
 position = Vector2(-1630, -1185)
+
+[node name="Label" type="Label" parent="." unique_id=1412769701]
+offset_left = -3884.0
+offset_top = -1191.0
+offset_right = -2991.0
+offset_bottom = -871.0
+theme_override_font_sizes/font_size = 64
+text = "The end
+pls leave suggestions
+in the comments"
+horizontal_alignment = 1
