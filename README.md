@@ -22,6 +22,7 @@ Dependencies
 You need Godot 4 if you want to edit this project
 
 Installing
+
 download the files(or clone the repo) 
 
 Executing program
