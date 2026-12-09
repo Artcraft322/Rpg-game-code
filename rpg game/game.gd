@@ -3,12 +3,18 @@ var move_speed = 6
 var moved = 0
 var camera_speed = 95
 var current_text: String
+var jim_talked = 0
+var can_talk_to_jim = false
+
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	randomize() #makes sure that random functions work properly 
-	load_goblin(0,-400)
+
 	$Camera2D/actions.hide()
+	$Camera2D/pause_screen.hide()
+	$Jim/Speak.hide()
 
 @export var word_delay = 0.3
 
@@ -29,7 +35,13 @@ func text_in_box():
 	
 
 func _process(_delta: float) -> void:
+	var speak = Input.is_action_just_pressed("speak")
 	var dash = Input.is_action_just_pressed("dash")
+	var move_right = Input.is_action_just_pressed("Move_right")
+	var move_left = Input.is_action_just_pressed("Move_left")
+	var move_up = Input.is_action_just_pressed("Move_up")
+	var move_down = Input.is_action_just_pressed("Move_down")
+	var pause = Input.is_action_just_pressed("pause")
 	if dash == true:
 		move_speed = 12
 	
@@ -38,10 +50,7 @@ func _process(_delta: float) -> void:
 		current_text = $"/root/Global".assigned_text
 	
 	$Camera2D.position = $player.position
-	var move_right = Input.is_action_just_pressed("Move_right")
-	var move_left = Input.is_action_just_pressed("Move_left")
-	var move_up = Input.is_action_just_pressed("Move_up")
-	var move_down = Input.is_action_just_pressed("Move_down")
+
 	
 	if move_right && $"/root/Global".in_combat == false:
 		$Camera2D.position.x += camera_speed
@@ -99,3 +108,48 @@ func _process(_delta: float) -> void:
 		$"/root/Global".assigned_text = ""
 		$"/root/Global".enemies = []
 	
+	if $"/root/Global".in_combat == false:
+		$Camera2D/actions.hide()
+	
+	
+	if pause:
+		$Camera2D/pause_screen.show()
+		get_tree().paused = true
+	
+	if can_talk_to_jim && $"/root/Global".in_combat == false:
+		if speak && jim_talked == 0:
+			$"/root/Global".assigned_text = "Hello there, my name is jim"
+			jim_talked = 1
+		elif speak && jim_talked == 1:
+			$"/root/Global".assigned_text = "The village is right up this path"
+		elif speak && jim_talked == 2:
+			$"/root/Global".assigned_text = "Their is a cave towards your left"
+
+
+func _on_continue_pressed() -> void:
+	$Camera2D/pause_screen.hide()
+	get_tree().paused = false
+
+
+func _on_quit_pressed() -> void:
+	get_tree().quit()
+
+
+
+
+
+
+
+
+func _on_jim_area_shape_entered(area_rid: RID, area: Area2D, area_shape_index: int, local_shape_index: int) -> void:
+	if area != null:
+		if area.is_in_group("player"):
+			$Jim/Speak.show()
+			can_talk_to_jim = true
+
+
+func _on_jim_area_shape_exited(area_rid: RID, area: Area2D, area_shape_index: int, local_shape_index: int) -> void:
+	if area != null:
+		if area.is_in_group("player"):
+			$Jim/Speak.hide()
+			can_talk_to_jim = false

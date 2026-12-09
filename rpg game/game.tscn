@@ -8,9 +8,12 @@
 [ext_resource type="PackedScene" uid="uid://cqk7vr67p3kyl" path="res://resting_point.tscn" id="6_ryrav"]
 [ext_resource type="PackedScene" uid="uid://co3t4neyeshgj" path="res://heal.tscn" id="7_eow3j"]
 [ext_resource type="PackedScene" uid="uid://b3rkxbdymqmfi" path="res://bowgoblin.tscn" id="8_j5wjh"]
+[ext_resource type="Texture2D" uid="uid://drbhcfgwnfpbl" path="res://littleguy.png" id="9_vef74"]
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_ky6y1"]
 specular_color = Color(0, 0, 0, 1)
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_sjttf"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_fc0e3"]
 texture = ExtResource("3_feb5d")
@@ -29,10 +32,14 @@ sources/0 = SubResource("TileSetAtlasSource_fc0e3")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ky6y1"]
 size = Vector2(1861, 372)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sjttf"]
+size = Vector2(348, 327)
+
 [node name="Game" type="Node2D" unique_id=1197229874]
 script = ExtResource("1_e2o6t")
 
 [node name="player" parent="." unique_id=619003774 instance=ExtResource("1_80nbo")]
+z_index = 1
 position = Vector2(49, 507)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=980014946]
@@ -80,6 +87,45 @@ offset_bottom = -461.0
 theme_override_font_sizes/font_size = 32
 text = "Health:"
 
+[node name="pause_screen" type="Node2D" parent="Camera2D" unique_id=1469772149]
+visible = false
+
+[node name="continue" type="Button" parent="Camera2D/pause_screen" unique_id=2102411148]
+process_mode = 2
+z_index = 47
+offset_left = -153.0
+offset_top = -218.0
+offset_right = 150.0
+offset_bottom = -39.0
+theme_override_font_sizes/font_size = 32
+text = "Continue"
+
+[node name="Sprite2D" type="Sprite2D" parent="Camera2D/pause_screen" unique_id=342231449]
+modulate = Color(0.44313726, 0.44313726, 0.44313726, 0.627451)
+z_index = 40
+position = Vector2(-21, 33.5)
+scale = Vector2(1258, 1255)
+texture = SubResource("CanvasTexture_sjttf")
+
+[node name="quit" type="Button" parent="Camera2D/pause_screen" unique_id=2101452061]
+process_mode = 2
+z_index = 47
+offset_left = -153.0
+offset_top = 39.0
+offset_right = 150.0
+offset_bottom = 218.0
+theme_override_font_sizes/font_size = 32
+text = "Quit"
+
+[node name="Label" type="Label" parent="Camera2D/pause_screen" unique_id=1701060593]
+z_index = 40
+offset_left = -116.0
+offset_top = -524.0
+offset_right = 226.0
+offset_bottom = -376.0
+theme_override_font_sizes/font_size = 64
+text = "Paused"
+
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1164786405 groups=["path"]]
 z_index = -8
 texture_filter = 1
@@ -106,15 +152,32 @@ shape = SubResource("RectangleShape2D_ky6y1")
 position = Vector2(-1782, 489)
 
 [node name="Bow gobliin" parent="." unique_id=1321892244 instance=ExtResource("8_j5wjh")]
-position = Vector2(-1630, -1185)
+position = Vector2(-1576, -1199)
 
-[node name="Label" type="Label" parent="." unique_id=1412769701]
-offset_left = -3884.0
-offset_top = -1191.0
-offset_right = -2991.0
-offset_bottom = -871.0
-theme_override_font_sizes/font_size = 64
-text = "The end
-pls leave suggestions
-in the comments"
-horizontal_alignment = 1
+[node name="goblin2" parent="." unique_id=347485136 instance=ExtResource("5_7jktm")]
+position = Vector2(10, -368)
+
+[node name="Jim" type="Area2D" parent="." unique_id=2045807278]
+
+[node name="Sprite2D" type="Sprite2D" parent="Jim" unique_id=1680079541]
+texture_filter = 1
+position = Vector2(-3561, -1104)
+scale = Vector2(5, 5)
+texture = ExtResource("9_vef74")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Jim" unique_id=1222532512]
+position = Vector2(-3564, -1128)
+shape = SubResource("RectangleShape2D_sjttf")
+
+[node name="Speak" type="Label" parent="Jim" unique_id=1046909345]
+offset_left = -3612.0
+offset_top = -1059.0
+offset_right = -3486.0
+offset_bottom = -1014.0
+theme_override_font_sizes/font_size = 32
+text = "E: speak"
+
+[connection signal="pressed" from="Camera2D/pause_screen/continue" to="." method="_on_continue_pressed"]
+[connection signal="pressed" from="Camera2D/pause_screen/quit" to="." method="_on_quit_pressed"]
+[connection signal="area_shape_entered" from="Jim" to="." method="_on_jim_area_shape_entered"]
+[connection signal="area_shape_exited" from="Jim" to="." method="_on_jim_area_shape_exited"]
