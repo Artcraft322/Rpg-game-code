@@ -34,6 +34,7 @@ If you're not interested in editing/looking at the game in godot you can play th
 ### Installing && running 
 
 1:download the files(or clone the repo)
+
 git clone [https://github.com/Artcraft322/Rpg-game-code.git](https://github.com/your-username/your-repo-name.git)
 
 2:In godot go to import project and select the project.godot file present in this repo
