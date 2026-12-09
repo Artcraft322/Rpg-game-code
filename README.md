@@ -3,10 +3,13 @@ Rpg Game
 A dnd style video game
 
 
-This project is made for hack club crossroads I made it because I'm a fan of dnd and felt like learning new game dev skills.
-There isn't really any "use" other than having fun. The controls are WASD to move, 1 for attack, 2 for dodge, 3 for dash, 4 for spell and E for end of turn
-If you're not interested in editing/looking at the game in godot you can play the game here: [https://artcraft9.itch.io/knight-knight](url)
-This is still an early demo
+This project is made for **hack club crossroads** 
+I made it because I'm a fan of dnd and felt like learning new game dev skills.
+*(note: This is still an early demo)*
+
+## Play online
+
+If you're not interested in editing/looking at the game in godot you can play the game online here: [https://artcraft9.itch.io/knight-knight](url)  
 
 ## Controls
 
@@ -30,7 +33,8 @@ This is still an early demo
 
 ### Installing && running 
 
-1:download the files(or clone the repo) 
+1:download the files(or clone the repo)
+git clone [https://github.com/Artcraft322/Rpg-game-code.git](https://github.com/your-username/your-repo-name.git)
 
 2:In godot go to import project and select the project.godot file present in this repo
 
