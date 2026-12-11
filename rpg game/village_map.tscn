@@ -1,0 +1,30 @@
+[gd_scene format=4 uid="uid://db6a1uryth0ro"]
+
+[ext_resource type="Texture2D" uid="uid://cdmdhhl581r8f" path="res://grass.png" id="1_imtuy"]
+[ext_resource type="Script" uid="uid://bew1wbb58p5yh" path="res://tile_map_layer.gd" id="2_3mfi0"]
+[ext_resource type="AudioStream" uid="uid://b0im636gp05c5" path="res://dndvillage.mp3" id="3_4d2uu"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hhmux"]
+texture = ExtResource("1_imtuy")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_ykekk"]
+sources/0 = SubResource("TileSetAtlasSource_hhmux")
+
+[node name="Village_map" type="TileMapLayer" unique_id=1348471388 groups=["path"]]
+texture_filter = 1
+tile_map_data = PackedByteArray("AAD/////AAABAAAAAAD///7/AAABAAAAAAD///3/AAABAAAAAAD///z/AAABAAAAAAD///v/AAABAAAAAAD///r/AAABAAAAAAD///n/AAABAAAAAAD///j/AAABAAAAAAD///f/AAABAAAAAAD///b/AAABAAAAAAD///X/AAABAAAAAAD///T/AAABAAAAAAD///P/AAABAAAAAAD///L/AAABAAAAAAD+//H/AAABAAAAAAD+//D/AAABAAAAAAA=")
+tile_set = SubResource("TileSet_ykekk")
+script = ExtResource("2_3mfi0")
+
+[node name="solid_blocks" type="TileMapLayer" parent="." unique_id=1366489452]
+
+[node name="music" type="AudioStreamPlayer" parent="." unique_id=1725525385]
+stream = ExtResource("3_4d2uu")

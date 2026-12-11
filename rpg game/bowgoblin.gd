@@ -31,13 +31,14 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
-	current_cell = tilemap.local_to_map(tilemap.to_local(global_position))
-	if $"/root/Global".in_combat && triggered: 
-		await get_tree().process_frame
-		if $"/root/Global".enemy_turn == true && has_action == false: #determines if its his turn
-			has_action = true
-			on_turn()
-			
+	if tilemap != null:
+		current_cell = tilemap.local_to_map(tilemap.to_local(global_position))
+		if $"/root/Global".in_combat && triggered: 
+			await get_tree().process_frame
+			if $"/root/Global".enemy_turn == true && has_action == false: #determines if its his turn
+				has_action = true
+				on_turn()
+				
 	
 	$hp_display.text = str(health) + "hp"
 	
@@ -70,7 +71,6 @@ func on_turn():
 						else:
 							var targetpos = tilemap.to_global(tilemap.map_to_local(next_tile))
 							global_position = targetpos 
-							print(global_position)
 							await get_tree().create_timer(0.5).timeout #makes the goblin wait half a second before moving
 							moved += 1
 					else:

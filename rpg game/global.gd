@@ -29,7 +29,6 @@ func _process(_delta: float) -> void:
 			await get_tree().create_timer(1).timeout
 			if enemy_init <= player_init:
 				player_turn = true
-				print("why???????")
 				$"/root/Global".assigned_text = "you start"
 			else:
 				enemy_turn = true

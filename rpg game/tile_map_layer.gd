@@ -3,6 +3,7 @@ extends TileMapLayer
 var cell_size = 16
 var astar_grid = AStarGrid2D.new()
 var path = []
+var music_playing = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void: #defines everything
@@ -14,7 +15,6 @@ func _ready() -> void: #defines everything
 	astar_grid.default_compute_heuristic = AStarGrid2D.HEURISTIC_CHEBYSHEV
 	astar_grid.default_estimate_heuristic = AStarGrid2D.HEURISTIC_CHEBYSHEV
 	astar_grid.update()
-	#TODO make a system that detects if a tile is a solid like a wall or somt
 	
 func get_path_to_player(enemy_global_pos : Vector2, player_global_pos : Vector2):
 	var start_cell = local_to_map(to_local(enemy_global_pos))
@@ -25,6 +25,14 @@ func get_path_to_player(enemy_global_pos : Vector2, player_global_pos : Vector2)
 		path.pop_back()
 	
 	return[]
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
-	pass
+	if $"/root/Global".in_combat == false && music_playing == false:
+		$music.play()
+		music_playing = true
+	elif $"/root/Global".in_combat == true:
+		$music.stop()
+		music_playing = false
+
+
+func _on_music_finished() -> void:
+	$music.play()

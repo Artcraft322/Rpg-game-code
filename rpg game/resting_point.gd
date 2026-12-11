@@ -32,7 +32,6 @@ func _on_damage_pressed() -> void:
 
 
 func _on_area_shape_entered(_area_rid: RID, area: Area2D, _area_shape_index: int, _local_shape_index: int) -> void:
-	if used == false:
 		if area.is_in_group("player") && $"/root/Global".in_combat == false:
 			$heal.show()
 			$damage.show()

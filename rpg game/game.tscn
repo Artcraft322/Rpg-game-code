@@ -4,9 +4,9 @@
 [ext_resource type="Script" uid="uid://dceffjs8rpmpn" path="res://game.gd" id="1_e2o6t"]
 [ext_resource type="PackedScene" uid="uid://devwnq2k7qo0i" path="res://startarea.tscn" id="3_j5wjh"]
 [ext_resource type="PackedScene" uid="uid://dk34unqrhqdbj" path="res://goblin.tscn" id="5_7jktm"]
-[ext_resource type="PackedScene" uid="uid://cqk7vr67p3kyl" path="res://resting_point.tscn" id="6_ryrav"]
 [ext_resource type="PackedScene" uid="uid://co3t4neyeshgj" path="res://heal.tscn" id="7_eow3j"]
 [ext_resource type="PackedScene" uid="uid://b3rkxbdymqmfi" path="res://bowgoblin.tscn" id="8_j5wjh"]
+[ext_resource type="AudioStream" uid="uid://cf7uadwfxpk8r" path="res://fightmusic.mp3" id="9_hve3p"]
 [ext_resource type="Texture2D" uid="uid://drbhcfgwnfpbl" path="res://littleguy.png" id="9_vef74"]
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_ky6y1"]
@@ -19,6 +19,8 @@ size = Vector2(1861, 372)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sjttf"]
 size = Vector2(348, 327)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j5wjh"]
 
 [node name="Game" type="Node2D" unique_id=1197229874]
 script = ExtResource("1_e2o6t")
@@ -111,15 +113,11 @@ offset_bottom = -376.0
 theme_override_font_sizes/font_size = 64
 text = "Paused"
 
-[node name="TileMapLayer" parent="." unique_id=1114625300 instance=ExtResource("3_j5wjh")]
+[node name="startarea" parent="." unique_id=1114625300 instance=ExtResource("3_j5wjh")]
 position = Vector2(-143, 28)
 
 [node name="goblin" parent="." unique_id=1634347392 instance=ExtResource("5_7jktm")]
 position = Vector2(-1573, -1042)
-
-[node name="resting_point" parent="." unique_id=790513965 instance=ExtResource("6_ryrav")]
-position = Vector2(0.9999695, -1173)
-scale = Vector2(5, 5)
 
 [node name="borders" type="StaticBody2D" parent="." unique_id=108958585]
 
@@ -156,7 +154,20 @@ offset_bottom = -1014.0
 theme_override_font_sizes/font_size = 32
 text = "E: speak"
 
+[node name="fightmusic" type="AudioStreamPlayer" parent="." unique_id=1145407732]
+stream = ExtResource("9_hve3p")
+
+[node name="village_door" type="Area2D" parent="." unique_id=688785702]
+position = Vector2(-143, 28)
+scale = Vector2(6, 6)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="village_door" unique_id=170411749]
+position = Vector2(-550.6667, -431.83334)
+shape = SubResource("RectangleShape2D_j5wjh")
+
 [connection signal="pressed" from="Camera2D/pause_screen/continue" to="." method="_on_continue_pressed"]
 [connection signal="pressed" from="Camera2D/pause_screen/quit" to="." method="_on_quit_pressed"]
 [connection signal="area_shape_entered" from="Jim" to="." method="_on_jim_area_shape_entered"]
 [connection signal="area_shape_exited" from="Jim" to="." method="_on_jim_area_shape_exited"]
+[connection signal="finished" from="fightmusic" to="." method="_on_fightmusic_finished"]
+[connection signal="area_shape_entered" from="village_door" to="." method="_on_village_door_area_shape_entered"]

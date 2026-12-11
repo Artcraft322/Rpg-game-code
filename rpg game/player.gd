@@ -41,6 +41,9 @@ func _process(_delta: float) -> void:
 	if equiped_spell != null:
 		equiped_spell.global_position = $spellslot.global_position
 	
+	if tilemap == null:
+		print("null")
+		tilemap = get_tree().get_first_node_in_group("path")
 	
 	# mouvement and limited mouvement in combat
 	if move_right && $"/root/Global".in_combat == false:
@@ -85,10 +88,8 @@ func _process(_delta: float) -> void:
 	if move_up && $"/root/Global".in_combat == false:
 		position.y -= speed
 		current_cell = tilemap.local_to_map(tilemap.to_local(global_position))
-		print(current_cell)
 		if $"/root/Global".occupied_cells.has(current_cell):
 			position.y += speed
-			print("hi")
 	elif move_up && moved < move_speed && $"/root/Global".player_turn:
 		position.y -= speed
 		moved += 1

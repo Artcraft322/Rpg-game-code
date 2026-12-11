@@ -5,7 +5,8 @@ var camera_speed = 95
 var current_text: String
 var jim_talked = 0
 var can_talk_to_jim = false
-
+var fight_music_playing = false
+var village = load("res://village_map.tscn")
 
 
 # Called when the node enters the scene tree for the first time.
@@ -89,7 +90,6 @@ func _process(_delta: float) -> void:
 		if is_instance_valid(enemie):
 			if enemie.health <= 0 && enemie.is_inside_tree():
 					enemie.global_position.x += 10000
-					await get_tree().create_timer(0.25)
 					$"/root/Global".enemies.erase(enemie.enemy)
 					enemie.queue_free()
 	
@@ -124,6 +124,13 @@ func _process(_delta: float) -> void:
 			$"/root/Global".assigned_text = "The village is right up this path"
 		elif speak && jim_talked == 2:
 			$"/root/Global".assigned_text = "Their is a cave towards your left"
+	
+	if $"/root/Global".in_combat && fight_music_playing == false:
+		$fightmusic.play()
+		fight_music_playing = true
+		
+	elif $"/root/Global".in_combat == false:
+		$fightmusic.stop()
 
 
 func _on_continue_pressed() -> void:
@@ -135,21 +142,26 @@ func _on_quit_pressed() -> void:
 	get_tree().quit()
 
 
-
-
-
-
-
-
-func _on_jim_area_shape_entered(area_rid: RID, area: Area2D, area_shape_index: int, local_shape_index: int) -> void:
+func _on_jim_area_shape_entered(_area_rid: RID, area: Area2D, _area_shape_index: int, _local_shape_index: int) -> void:
 	if area != null:
 		if area.is_in_group("player"):
 			$Jim/Speak.show()
 			can_talk_to_jim = true
 
 
-func _on_jim_area_shape_exited(area_rid: RID, area: Area2D, area_shape_index: int, local_shape_index: int) -> void:
+func _on_jim_area_shape_exited(_area_rid: RID, area: Area2D, _area_shape_index: int, _local_shape_index: int) -> void:
 	if area != null:
 		if area.is_in_group("player"):
 			$Jim/Speak.hide()
 			can_talk_to_jim = false
+
+
+func _on_fightmusic_finished() -> void:
+	$fightmusic.play()
+
+
+func _on_village_door_area_shape_entered(_area_rid: RID, area: Area2D, _area_shape_index: int, _local_shape_index: int) -> void:
+	if area.is_in_group("player"):
+		$startarea.queue_free()
+		get_tree().current_scene.add_child(village)
+		
