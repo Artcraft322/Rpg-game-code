@@ -26,6 +26,7 @@ func _ready() -> void:
 	tilemap = get_tree().get_first_node_in_group("path")
 	player = get_tree().get_first_node_in_group("player")
 	spawn = global_position
+	cell_center()
 
 
 
@@ -90,8 +91,10 @@ func on_turn():
 	#TODO add dash action
 	
 func cell_center():
-	var currentpos: Vector2i = tilemap.local_to_map(global_position)
-	var centeredpose: Vector2 = tilemap.to_global(currentpos)
+	var local_pos: Vector2 = tilemap.to_local(global_position)
+	var map_pos: Vector2i = tilemap.local_to_map(local_pos)
+	var centered_local_pos: Vector2 = tilemap.map_to_local(map_pos)
+	var centeredpose: Vector2 = tilemap.to_global(centered_local_pos)
 	
 	global_position = centeredpose
 

@@ -71,6 +71,15 @@ z_index = 11
 scale = Vector2(150, 150)
 texture = SubResource("CanvasTexture_ky6y1")
 
+[node name="weaponslot" type="Node2D" parent="." unique_id=98906635]
+position = Vector2(481, 266)
+
+[node name="Sprite2D" type="Sprite2D" parent="weaponslot" unique_id=945980065]
+modulate = Color(0.500095, 0.50009507, 0.500095, 1)
+z_index = 11
+scale = Vector2(150, 150)
+texture = SubResource("CanvasTexture_ky6y1")
+
 [connection signal="area_shape_entered" from="attack" to="." method="_on_attack_area_shape_entered"]
 [connection signal="area_shape_exited" from="attack" to="." method="_on_attack_area_shape_exited"]
 [connection signal="pressed" from="Deathscreen/Retry" to="." method="_on_retry_pressed"]

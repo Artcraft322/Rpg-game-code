@@ -6,7 +6,7 @@ var current_text: String
 var jim_talked = 0
 var can_talk_to_jim = false
 var fight_music_playing = false
-var village = load("res://village_map.tscn")
+var village = load("res://village_map.tscn").instantiate()
 
 
 # Called when the node enters the scene tree for the first time.
@@ -16,20 +16,9 @@ func _ready() -> void:
 	$Camera2D/actions.hide()
 	$Camera2D/pause_screen.hide()
 	$Jim/Speak.hide()
+	$axe.hide()
 
 @export var word_delay = 0.3
-
-func load_goblin(gob_posx,gob_posy):
-	
-	
-	const goblin = preload("res://goblin.tscn")
-	var new_goblin = goblin.instantiate()
-	
-	get_tree().current_scene.add_child(new_goblin)
-	new_goblin.position.x = gob_posx
-	new_goblin.position.y = gob_posy
-	
-	
 
 func text_in_box():
 	$Camera2D/textbox/Text.text = $"/root/Global".assigned_text
@@ -163,5 +152,8 @@ func _on_fightmusic_finished() -> void:
 func _on_village_door_area_shape_entered(_area_rid: RID, area: Area2D, _area_shape_index: int, _local_shape_index: int) -> void:
 	if area.is_in_group("player"):
 		$startarea.queue_free()
+		$"/root/Global".in_combat = false
+		$axe.show()
 		get_tree().current_scene.add_child(village)
-		
+		$player.global_position.x = 0
+		$player.global_position.y = 0

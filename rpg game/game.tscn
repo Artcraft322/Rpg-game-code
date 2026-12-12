@@ -3,9 +3,8 @@
 [ext_resource type="PackedScene" uid="uid://d30ebo7uakvax" path="res://player.tscn" id="1_80nbo"]
 [ext_resource type="Script" uid="uid://dceffjs8rpmpn" path="res://game.gd" id="1_e2o6t"]
 [ext_resource type="PackedScene" uid="uid://devwnq2k7qo0i" path="res://startarea.tscn" id="3_j5wjh"]
-[ext_resource type="PackedScene" uid="uid://dk34unqrhqdbj" path="res://goblin.tscn" id="5_7jktm"]
 [ext_resource type="PackedScene" uid="uid://co3t4neyeshgj" path="res://heal.tscn" id="7_eow3j"]
-[ext_resource type="PackedScene" uid="uid://b3rkxbdymqmfi" path="res://bowgoblin.tscn" id="8_j5wjh"]
+[ext_resource type="PackedScene" uid="uid://br3wfmlunf46f" path="res://axe.tscn" id="7_j5wjh"]
 [ext_resource type="AudioStream" uid="uid://cf7uadwfxpk8r" path="res://fightmusic.mp3" id="9_hve3p"]
 [ext_resource type="Texture2D" uid="uid://drbhcfgwnfpbl" path="res://littleguy.png" id="9_vef74"]
 
@@ -116,9 +115,6 @@ text = "Paused"
 [node name="startarea" parent="." unique_id=1114625300 instance=ExtResource("3_j5wjh")]
 position = Vector2(-143, 28)
 
-[node name="goblin" parent="." unique_id=1634347392 instance=ExtResource("5_7jktm")]
-position = Vector2(-1573, -1042)
-
 [node name="borders" type="StaticBody2D" parent="." unique_id=108958585]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="borders" unique_id=1124612603]
@@ -127,12 +123,6 @@ shape = SubResource("RectangleShape2D_ky6y1")
 
 [node name="Heal" parent="." unique_id=425478304 instance=ExtResource("7_eow3j")]
 position = Vector2(-1782, 489)
-
-[node name="Bow gobliin" parent="." unique_id=1321892244 instance=ExtResource("8_j5wjh")]
-position = Vector2(-1576, -1199)
-
-[node name="goblin2" parent="." unique_id=347485136 instance=ExtResource("5_7jktm")]
-position = Vector2(10, -368)
 
 [node name="Jim" type="Area2D" parent="." unique_id=2045807278]
 
@@ -164,6 +154,10 @@ scale = Vector2(6, 6)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="village_door" unique_id=170411749]
 position = Vector2(-550.6667, -431.83334)
 shape = SubResource("RectangleShape2D_j5wjh")
+
+[node name="axe" parent="." unique_id=1939977973 instance=ExtResource("7_j5wjh")]
+position = Vector2(-487, -373)
+scale = Vector2(4, 4)
 
 [connection signal="pressed" from="Camera2D/pause_screen/continue" to="." method="_on_continue_pressed"]
 [connection signal="pressed" from="Camera2D/pause_screen/quit" to="." method="_on_quit_pressed"]

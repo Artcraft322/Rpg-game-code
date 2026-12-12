@@ -16,6 +16,7 @@ var enemy_in_attack = null
 var tilemap = null
 var last_respawn: Vector2 
 var equiped_spell: Node2D = null
+var equiped_weapon: Node = null
 var current_cell = null
 
 # Called when the node enters the scene tree for the first time.
@@ -33,6 +34,7 @@ func _ready() -> void:
  
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
+	cell_center()
 	#mouvement variables
 	var move_right = Input.is_action_just_pressed("Move_right") 
 	var move_left = Input.is_action_just_pressed("Move_left")
@@ -40,6 +42,9 @@ func _process(_delta: float) -> void:
 	var move_down = Input.is_action_just_pressed("Move_down")
 	if equiped_spell != null:
 		equiped_spell.global_position = $spellslot.global_position
+	if equiped_weapon != null:
+		equiped_weapon.global_position = $weaponslot.global_position
+	
 	
 	if tilemap == null:
 		print("null")
@@ -118,6 +123,10 @@ func _process(_delta: float) -> void:
 	if health <= 0:
 		$Deathscreen.show()
 		get_tree().paused = true
+	
+	if equiped_weapon != null:
+		attack_bonus = equiped_weapon.attack_bonus
+		attack_damage = equiped_weapon.attack_damage
 
 
 
@@ -191,12 +200,13 @@ func _on_attack_area_shape_exited(_area_rid: RID, area: Area2D, _area_shape_inde
 			is_enemy_in_attack = false
 
 func cell_center():
-	var currentpos: Vector2i = tilemap.local_to_map(global_position)
-	var centeredpose: Vector2 = tilemap.to_global(currentpos)
-	
-	global_position = centeredpose
-	
-	
+	if tilemap!= null:
+		var local_pos: Vector2 = tilemap.to_local(global_position)
+		var map_pos: Vector2i = tilemap.local_to_map(local_pos)
+		var centered_local_pos: Vector2 = tilemap.map_to_local(map_pos)
+		var centeredpose: Vector2 = tilemap.to_global(centered_local_pos)
+		
+		global_position = centeredpose
 
 
 func _on_retry_pressed() -> void:

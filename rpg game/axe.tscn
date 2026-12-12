@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://br3wfmlunf46f"]
+
+[ext_resource type="Script" uid="uid://mplajcim1jqr" path="res://axe.gd" id="1_7dw2v"]
+[ext_resource type="Texture2D" uid="uid://fblmdcn7gqg1" path="res://axe.png" id="2_5mfl6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ky6y1"]
+size = Vector2(100, 106)
+
+[node name="axe" type="Area2D" unique_id=1939977973]
+script = ExtResource("1_7dw2v")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=139718359]
+texture_filter = 1
+texture = ExtResource("2_5mfl6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1639312915]
+position = Vector2(0, 3)
+shape = SubResource("RectangleShape2D_ky6y1")
+
+[node name="equipe" type="Button" parent="." unique_id=46445682]
+offset_left = -27.0
+offset_top = 21.0
+offset_right = 24.0
+offset_bottom = 52.0
+theme_override_font_sizes/font_size = 16
+text = "Equipe"
+
+[node name="Label" type="Label" parent="equipe" unique_id=46443366]
+layout_mode = 0
+offset_left = 2.0
+offset_top = -67.0
+offset_right = 79.0
+offset_bottom = -40.0
+theme_override_font_sizes/font_size = 8
+text = "More damage
+but at a cost"
+
+[connection signal="area_exited" from="." to="." method="_on_area_exited"]
+[connection signal="area_shape_entered" from="." to="." method="_on_area_shape_entered"]
+[connection signal="area_shape_exited" from="." to="." method="_on_area_shape_exited"]
+[connection signal="pressed" from="equipe" to="." method="_on_equipe_pressed"]
