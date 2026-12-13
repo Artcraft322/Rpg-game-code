@@ -47,7 +47,6 @@ func _process(_delta: float) -> void:
 	
 	
 	if tilemap == null:
-		print("null")
 		tilemap = get_tree().get_first_node_in_group("path")
 	
 	# mouvement and limited mouvement in combat

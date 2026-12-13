@@ -36,6 +36,8 @@ goblin=""
 path=""
 enemy=""
 solid=""
+start_area=""
+village=""
 
 [input]
 

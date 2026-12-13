@@ -150,6 +150,7 @@ position = Vector2(-550.1667, -444.33334)
 shape = SubResource("RectangleShape2D_j5wjh")
 
 [node name="axe" parent="." unique_id=1939977973 instance=ExtResource("7_j5wjh")]
+z_index = 12
 position = Vector2(-3695, -3372)
 scale = Vector2(4, 4)
 

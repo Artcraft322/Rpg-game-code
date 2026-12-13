@@ -81,7 +81,7 @@ func on_turn():
 		attack()
 		
 		$"/root/Global".enemy_turn = false
-		$"/root/Global".player_turn = true
+		$"/root/Global".enemies_done += 1
 		has_action = false
 	
 	elif action == 3: #dodge action

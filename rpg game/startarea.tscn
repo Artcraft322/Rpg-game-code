@@ -32,7 +32,7 @@ texture = ExtResource("3_p76h5")
 [sub_resource type="TileSet" id="TileSet_ky6y1"]
 sources/0 = SubResource("TileSetAtlasSource_mfdv2")
 
-[node name="Startarea" type="TileMapLayer" unique_id=1114625300 groups=["path"]]
+[node name="Startarea" type="TileMapLayer" unique_id=1114625300 groups=["path", "start_area"]]
 z_index = -8
 texture_filter = 1
 scale = Vector2(6, 6)

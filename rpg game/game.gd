@@ -6,8 +6,9 @@ var current_text: String
 var jim_talked = 0
 var can_talk_to_jim = false
 var fight_music_playing = false
-var village = load("res://village_map.tscn").instantiate()
-var start_area = load("res://startarea.tscn").instantiate()
+var village
+var start_area
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -24,6 +25,8 @@ func text_in_box():
 	
 
 func _process(_delta: float) -> void:
+	start_area = get_tree().get_first_node_in_group("start_area")
+	village = get_tree().get_first_node_in_group("village")
 	var speak = Input.is_action_just_pressed("speak")
 	var dash = Input.is_action_just_pressed("dash")
 	var move_right = Input.is_action_just_pressed("Move_right")
@@ -77,9 +80,11 @@ func _process(_delta: float) -> void:
 	for enemie in $"/root/Global".enemies:
 		if is_instance_valid(enemie):
 			if enemie.health <= 0 && enemie.is_inside_tree():
-					enemie.global_position.x += 10000
-					$"/root/Global".enemies.erase(enemie.enemy)
-					enemie.queue_free()
+				$"/root/Global".occupied_cells[enemie.current_cell] = false
+				enemie.global_position.x += 10000
+				$"/root/Global".enemies.erase(enemie.enemy)
+				enemie.queue_free()
+				
 	
 	if $"/root/Global".reset:
 		$player.global_position = $player.last_respawn
@@ -149,19 +154,22 @@ func _on_fightmusic_finished() -> void:
 
 
 func _on_village_door_area_shape_entered(_area_rid: RID, area: Area2D, _area_shape_index: int, _local_shape_index: int) -> void:
-	if village.is_inside_tree() == false:
+	if village == null:
 		if area.is_in_group("player"):
-			$startarea.queue_free()
+			var village_load = load("res://village_map.tscn").instantiate()
+			start_area.queue_free()
 			$"/root/Global".in_combat = false
-			$axe.show()
-			get_tree().current_scene.add_child(village)
-			village.global_position.x = $player.global_position.x - 148
-			village.global_position.y = $player.global_position.y + 23
+			get_tree().current_scene.add_child(village_load)
+			village_load.global_position.x = $player.global_position.x - 148
+			village_load.global_position.y = $player.global_position.y + 23
 
 
 func _on_village_exit_area_shape_entered(_area_rid: RID, area: Area2D, _area_shape_index: int, _local_shape_index: int) -> void:
-	if start_area.is_inside_tree() == false:
+	if start_area == null:
 		if area.is_in_group("player"):
+			var start_area_load = load("res://startarea.tscn").instantiate()
 			village.queue_free()
 			$"/root/Global".in_combat = false
-			
+			get_tree().current_scene.add_child(start_area_load)
+			start_area_load.global_position.x = -148
+			start_area_load.global_position.y = 23

@@ -11,6 +11,7 @@ var occupied_cells: Dictionary = {}
 var enemies = []
 var just_won = true
 var reset = false
+var enemies_done = 0
 
 
 # Called when the node enters the scene tree for the first time.
@@ -24,7 +25,7 @@ func _process(_delta: float) -> void:
 		just_won = false
 		
 		if initiated == false:
-			initiated = true # Set this IMMEDIATELY to lock out subsequent frames
+			initiated = true
 			$"/root/Global".assigned_text = "a monster is attacking you."
 			await get_tree().create_timer(1).timeout
 			
@@ -34,17 +35,20 @@ func _process(_delta: float) -> void:
 			else:
 				enemy_turn = true
 				$"/root/Global".assigned_text = "enemy starts"
+		
+		if enemies_done == enemies.size():
+			player_turn = true
+			enemies_done = 0
 	
 	if just_won == false && !in_combat:
 		just_won = true
 		assigned_text = "You won!!!"
 	
 	if enemy_turn:
-		enemy_turn = false # Lock immediately so it doesn't re-trigger next frame
+		enemy_turn = false 
 		for enemy in enemies:
 			enemy.on_turn()
-		player_turn = true # Switch to player after ALL enemies finish
-		
+	
 	if enemies == []:
 		in_combat = false
 		initiated = false
