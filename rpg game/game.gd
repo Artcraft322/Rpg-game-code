@@ -7,7 +7,7 @@ var jim_talked = 0
 var can_talk_to_jim = false
 var fight_music_playing = false
 var village = load("res://village_map.tscn").instantiate()
-
+var start_area = load("res://startarea.tscn").instantiate()
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -16,7 +16,6 @@ func _ready() -> void:
 	$Camera2D/actions.hide()
 	$Camera2D/pause_screen.hide()
 	$Jim/Speak.hide()
-	$axe.hide()
 
 @export var word_delay = 0.3
 
@@ -150,10 +149,19 @@ func _on_fightmusic_finished() -> void:
 
 
 func _on_village_door_area_shape_entered(_area_rid: RID, area: Area2D, _area_shape_index: int, _local_shape_index: int) -> void:
-	if area.is_in_group("player"):
-		$startarea.queue_free()
-		$"/root/Global".in_combat = false
-		$axe.show()
-		get_tree().current_scene.add_child(village)
-		$player.global_position.x = 0
-		$player.global_position.y = 0
+	if village.is_inside_tree() == false:
+		if area.is_in_group("player"):
+			$startarea.queue_free()
+			$"/root/Global".in_combat = false
+			$axe.show()
+			get_tree().current_scene.add_child(village)
+			village.global_position.x = $player.global_position.x - 148
+			village.global_position.y = $player.global_position.y + 23
+
+
+func _on_village_exit_area_shape_entered(_area_rid: RID, area: Area2D, _area_shape_index: int, _local_shape_index: int) -> void:
+	if start_area.is_inside_tree() == false:
+		if area.is_in_group("player"):
+			village.queue_free()
+			$"/root/Global".in_combat = false
+			

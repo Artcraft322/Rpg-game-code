@@ -38,7 +38,6 @@ func _process(_delta: float) -> void:
 			await get_tree().process_frame
 			if $"/root/Global".enemy_turn == true && has_action == false: #determines if its his turn
 				has_action = true
-				on_turn()
 				
 	
 	$hp_display.text = str(health) + "hp"

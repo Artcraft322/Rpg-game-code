@@ -21,25 +21,30 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	if in_combat == true:
-		await get_tree().process_frame
 		just_won = false
 		
 		if initiated == false:
+			initiated = true # Set this IMMEDIATELY to lock out subsequent frames
 			$"/root/Global".assigned_text = "a monster is attacking you."
 			await get_tree().create_timer(1).timeout
+			
 			if enemy_init <= player_init:
 				player_turn = true
 				$"/root/Global".assigned_text = "you start"
 			else:
 				enemy_turn = true
 				$"/root/Global".assigned_text = "enemy starts"
-				
-			initiated = true
 	
 	if just_won == false && !in_combat:
 		just_won = true
 		assigned_text = "You won!!!"
 	
+	if enemy_turn:
+		enemy_turn = false # Lock immediately so it doesn't re-trigger next frame
+		for enemy in enemies:
+			enemy.on_turn()
+		player_turn = true # Switch to player after ALL enemies finish
+		
 	if enemies == []:
 		in_combat = false
 		initiated = false

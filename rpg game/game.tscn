@@ -13,13 +13,13 @@ specular_color = Color(0, 0, 0, 1)
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_sjttf"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ky6y1"]
-size = Vector2(1861, 372)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sjttf"]
 size = Vector2(348, 327)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_j5wjh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eow3j"]
+size = Vector2(1858.9995, 108)
 
 [node name="Game" type="Node2D" unique_id=1197229874]
 script = ExtResource("1_e2o6t")
@@ -115,12 +115,6 @@ text = "Paused"
 [node name="startarea" parent="." unique_id=1114625300 instance=ExtResource("3_j5wjh")]
 position = Vector2(-143, 28)
 
-[node name="borders" type="StaticBody2D" parent="." unique_id=108958585]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="borders" unique_id=1124612603]
-position = Vector2(16.5, 897)
-shape = SubResource("RectangleShape2D_ky6y1")
-
 [node name="Heal" parent="." unique_id=425478304 instance=ExtResource("7_eow3j")]
 position = Vector2(-1782, 489)
 
@@ -152,12 +146,19 @@ position = Vector2(-143, 28)
 scale = Vector2(6, 6)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="village_door" unique_id=170411749]
-position = Vector2(-550.6667, -431.83334)
+position = Vector2(-550.1667, -444.33334)
 shape = SubResource("RectangleShape2D_j5wjh")
 
 [node name="axe" parent="." unique_id=1939977973 instance=ExtResource("7_j5wjh")]
-position = Vector2(-487, -373)
+position = Vector2(-3695, -3372)
 scale = Vector2(4, 4)
+
+[node name="village_exit" type="Area2D" parent="." unique_id=1246178765]
+position = Vector2(25.333334, 24)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="village_exit" unique_id=1611898026]
+position = Vector2(-3477.833, -2238)
+shape = SubResource("RectangleShape2D_eow3j")
 
 [connection signal="pressed" from="Camera2D/pause_screen/continue" to="." method="_on_continue_pressed"]
 [connection signal="pressed" from="Camera2D/pause_screen/quit" to="." method="_on_quit_pressed"]
@@ -165,3 +166,4 @@ scale = Vector2(4, 4)
 [connection signal="area_shape_exited" from="Jim" to="." method="_on_jim_area_shape_exited"]
 [connection signal="finished" from="fightmusic" to="." method="_on_fightmusic_finished"]
 [connection signal="area_shape_entered" from="village_door" to="." method="_on_village_door_area_shape_entered"]
+[connection signal="area_shape_entered" from="village_exit" to="." method="_on_village_exit_area_shape_entered"]
