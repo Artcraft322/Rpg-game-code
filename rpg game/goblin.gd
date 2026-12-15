@@ -40,6 +40,7 @@ func _process(_delta: float) -> void:
 				has_action = true
 				
 	
+	player = get_tree().get_first_node_in_group("player")
 	$hp_display.text = str(health) + "hp"
 	
 
@@ -59,12 +60,12 @@ func on_turn():
 		var moved = 0
 		
 		if current_path.size() > 1:
+			$"/root/Global".occupied_cells.erase(current_cell)
 			for size in range(1, current_path.size()):
 				if moved < 6:
 					var next_tile = current_path[size]
 					if $"/root/Global".occupied_cells.has(next_tile):
-						global_position.x -= 95
-						moved += 1
+						pass
 					else:
 						var targetpos = tilemap.to_global(tilemap.map_to_local(next_tile))
 						global_position = targetpos  

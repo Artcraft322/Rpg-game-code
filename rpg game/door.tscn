@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://chdi1ltiodvun"]
+
+[ext_resource type="Texture2D" uid="uid://13mfpq2gby47" path="res://door.png" id="1_v6xrn"]
+[ext_resource type="Script" uid="uid://celi1xpdmuslf" path="res://door.gd" id="2_0phs7"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_50cdl"]
+texture = ExtResource("1_v6xrn")
+0:0/0 = 0
+0:1/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_23xot"]
+sources/0 = SubResource("TileSetAtlasSource_50cdl")
+
+[node name="Door" type="TileMapLayer" unique_id=462338726 groups=["solid"]]
+texture_filter = 1
+scale = Vector2(6, 6)
+tile_map_data = PackedByteArray(0, 0, 0, 0, 255, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0)
+tile_set = SubResource("TileSet_23xot")
+script = ExtResource("2_0phs7")

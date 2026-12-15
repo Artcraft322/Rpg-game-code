@@ -51,56 +51,78 @@ func _process(_delta: float) -> void:
 	
 	# mouvement and limited mouvement in combat
 	if move_right && $"/root/Global".in_combat == false:
+		$"/root/Global".occupied_cells.erase(current_cell)
 		position.x += speed
 		current_cell = tilemap.local_to_map(tilemap.to_local(global_position))
 		if $"/root/Global".occupied_cells.has(current_cell):
 			position.x -= speed
+			current_cell = tilemap.local_to_map(tilemap.to_local(global_position))
+		$"/root/Global".occupied_cells[current_cell] = true
 	elif move_right && moved < move_speed && $"/root/Global".player_turn:
+		$"/root/Global".occupied_cells.erase(current_cell)
 		position.x += speed
 		moved += 1
 		current_cell = tilemap.local_to_map(tilemap.to_local(global_position))
 		if $"/root/Global".occupied_cells.has(current_cell):
 			position.x -= speed
 			moved -= 1
+			current_cell = tilemap.local_to_map(tilemap.to_local(global_position))
+		$"/root/Global".occupied_cells[current_cell] = true
 	
 	if move_left && $"/root/Global".in_combat == false:
+		$"/root/Global".occupied_cells.erase(current_cell)
 		position.x -= speed
 		current_cell = tilemap.local_to_map(tilemap.to_local(global_position))
 		if $"/root/Global".occupied_cells.has(current_cell):
 			position.x += speed
+			current_cell = tilemap.local_to_map(tilemap.to_local(global_position))
+		$"/root/Global".occupied_cells[current_cell] = true
 	elif move_left && moved < move_speed && $"/root/Global".player_turn:
+		$"/root/Global".occupied_cells.erase(current_cell)
 		position.x -= speed
 		moved += 1
 		current_cell = tilemap.local_to_map(tilemap.to_local(global_position))
 		if $"/root/Global".occupied_cells.has(current_cell):
 			position.x += speed
 			moved -= 1
+			current_cell = tilemap.local_to_map(tilemap.to_local(global_position))
+		$"/root/Global".occupied_cells[current_cell] = true
 	
 	if move_down && $"/root/Global".in_combat == false:
+		$"/root/Global".occupied_cells.erase(current_cell)
 		position.y += speed
 		current_cell = tilemap.local_to_map(tilemap.to_local(global_position))
 		if $"/root/Global".occupied_cells.has(current_cell):
 			position.y -= speed
+			current_cell = tilemap.local_to_map(tilemap.to_local(global_position))
+		$"/root/Global".occupied_cells[current_cell] = true
 	elif move_down && moved < move_speed && $"/root/Global".player_turn:
+		$"/root/Global".occupied_cells.erase(current_cell)
 		position.y += speed
 		moved += 1
 		current_cell = tilemap.local_to_map(tilemap.to_local(global_position))
 		if $"/root/Global".occupied_cells.has(current_cell):
 			position.y -= speed
 			moved -= 1
+			current_cell = tilemap.local_to_map(tilemap.to_local(global_position))
+		$"/root/Global".occupied_cells[current_cell] = true
 	
 	if move_up && $"/root/Global".in_combat == false:
+		$"/root/Global".occupied_cells.erase(current_cell)
 		position.y -= speed
 		current_cell = tilemap.local_to_map(tilemap.to_local(global_position))
 		if $"/root/Global".occupied_cells.has(current_cell):
 			position.y += speed
+		$"/root/Global".occupied_cells[current_cell] = true
 	elif move_up && moved < move_speed && $"/root/Global".player_turn:
+		$"/root/Global".occupied_cells.erase(current_cell)
 		position.y -= speed
 		moved += 1
 		current_cell = tilemap.local_to_map(tilemap.to_local(global_position))
 		if $"/root/Global".occupied_cells.has(current_cell):
 			position.y += speed
 			moved += 1
+		$"/root/Global".occupied_cells[current_cell] = true
 	
 	if  $"/root/Global".player_turn == false:
 		moved = 0
@@ -206,6 +228,9 @@ func cell_center():
 		var centeredpose: Vector2 = tilemap.to_global(centered_local_pos)
 		
 		global_position = centeredpose
+	for layer in get_tree().get_nodes_in_group("solid"):
+		for cell in layer.get_used_cells():
+			$"/root/Global".occupied_cells[cell] = true
 
 
 func _on_retry_pressed() -> void:
@@ -214,3 +239,6 @@ func _on_retry_pressed() -> void:
 	health = max_health
 	$"/root/Global".reset = true
 	
+	for layer in get_tree().get_nodes_in_group("solid"):
+		for cell in layer.get_used_cells():
+			$"/root/Global".occupied_cells[cell] = true

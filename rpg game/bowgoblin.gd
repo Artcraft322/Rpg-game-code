@@ -61,6 +61,7 @@ func on_turn():
 		
 		
 		if current_path.size() > 1:
+			$"/root/Global".occupied_cells.erase(current_cell)
 			for size in range(1, current_path.size()):
 				if !player_inrange:
 					if moved < 6:

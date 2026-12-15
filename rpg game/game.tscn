@@ -19,7 +19,10 @@ size = Vector2(348, 327)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_j5wjh"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_eow3j"]
-size = Vector2(1858.9995, 108)
+size = Vector2(102.99988, 108)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ky6y1"]
+size = Vector2(266.0001, 286)
 
 [node name="Game" type="Node2D" unique_id=1197229874]
 script = ExtResource("1_e2o6t")
@@ -158,8 +161,15 @@ scale = Vector2(4, 4)
 position = Vector2(25.333334, 24)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="village_exit" unique_id=1611898026]
-position = Vector2(-3477.833, -2238)
+position = Vector2(-3470.3333, -2454)
 shape = SubResource("RectangleShape2D_eow3j")
+
+[node name="cave_entrance" type="Area2D" parent="." unique_id=1542276695]
+position = Vector2(50.666668, 48)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="cave_entrance" unique_id=1712177739]
+position = Vector2(-5440.6665, -1040)
+shape = SubResource("RectangleShape2D_ky6y1")
 
 [connection signal="pressed" from="Camera2D/pause_screen/continue" to="." method="_on_continue_pressed"]
 [connection signal="pressed" from="Camera2D/pause_screen/quit" to="." method="_on_quit_pressed"]

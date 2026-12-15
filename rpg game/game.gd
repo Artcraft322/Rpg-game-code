@@ -124,6 +124,7 @@ func _process(_delta: float) -> void:
 		
 	elif $"/root/Global".in_combat == false:
 		$fightmusic.stop()
+		fight_music_playing = false
 
 
 func _on_continue_pressed() -> void:
@@ -159,6 +160,7 @@ func _on_village_door_area_shape_entered(_area_rid: RID, area: Area2D, _area_sha
 			var village_load = load("res://village_map.tscn").instantiate()
 			start_area.queue_free()
 			$"/root/Global".in_combat = false
+			$"/root/Global".enemies = []
 			get_tree().current_scene.add_child(village_load)
 			village_load.global_position.x = $player.global_position.x - 148
 			village_load.global_position.y = $player.global_position.y + 23
@@ -173,3 +175,8 @@ func _on_village_exit_area_shape_entered(_area_rid: RID, area: Area2D, _area_sha
 			get_tree().current_scene.add_child(start_area_load)
 			start_area_load.global_position.x = -148
 			start_area_load.global_position.y = 23
+
+
+func _on_cave_entrance_area_shape_entered(_area_rid: RID, area: Area2D, _area_shape_index: int, _local_shape_index: int) -> void:
+	if area.is_in_group("player"):
+		
