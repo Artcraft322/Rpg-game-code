@@ -38,6 +38,7 @@ enemy=""
 solid=""
 start_area=""
 village=""
+cave=""
 
 [input]
 

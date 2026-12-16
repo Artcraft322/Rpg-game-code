@@ -18,6 +18,7 @@ var spawn
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	randomize()
 	if not is_inside_tree():
 		await  tree_entered
 	
@@ -32,6 +33,8 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
+	
+	tilemap = get_tree().get_first_node_in_group("path")
 	if tilemap != null:
 		current_cell = tilemap.local_to_map(tilemap.to_local(global_position))
 		if $"/root/Global".in_combat && triggered: 
@@ -47,12 +50,8 @@ func on_turn():
 	$"/root/Global".assigned_text = " Goblin is thinking"
 	await get_tree().create_timer(1).timeout
 	
-	var action = 1
 	
-	if health >= 5: #determines if he might dash or not 
-			action = randi_range(1,3)
-	else:
-			pass#action = randi_range(1,4)
+	var action = randi_range(1,3)
 	
 	if action == 1 or 2: #attack action
 		var current_path = tilemap.get_path_to_player( global_position ,player.global_position) 
@@ -86,14 +85,13 @@ func on_turn():
 		has_action = false
 	
 	elif action == 3: #dodge action
-		armor = 15
+		armor = 18
 		$"/root/Global".assigned_text = "goblin dodges increasing its armor"
 		
 		$"/root/Global".enemy_turn = false
 		$"/root/Global".player_turn = true
 		has_action = false
 	
-	#TODO add dash action
 
 func cell_center():
 	var local_pos: Vector2 = tilemap.to_local(global_position)

@@ -1,0 +1,150 @@
+extends Area2D
+var initiative = 0
+var player_inrange = false
+@export var initiative_bonus = 1
+@export var attack_bonus = 3
+@export var attack_power = 3
+@export var health = 30
+@export var max_health = 30
+@export var armor = 15
+var tilemap = null
+var player = null
+var has_action = false
+var current_cell = null
+var triggered = false
+var enemy = self
+var spawn
+#TODO finish occupied
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	randomize()
+	if not is_inside_tree():
+		await  tree_entered
+	
+	await get_tree().physics_frame
+	
+	tilemap = get_tree().get_first_node_in_group("path")
+	player = get_tree().get_first_node_in_group("player")
+	spawn = global_position
+	cell_center()
+
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(_delta: float) -> void:
+	
+	tilemap = get_tree().get_first_node_in_group("path")
+	if tilemap != null:
+		current_cell = tilemap.local_to_map(tilemap.to_local(global_position))
+		if $"/root/Global".in_combat && triggered: 
+			await get_tree().process_frame
+			if $"/root/Global".enemy_turn == true && has_action == false: #determines if its his turn
+				has_action = true
+				
+	
+	$hp_display.text = str(health) + "hp"
+	
+	if health <= 0:
+		$"/root/Global".assigned_text = "The goblin king has been defeated!!!"
+	
+
+func on_turn():
+	$"/root/Global".assigned_text = " Goblin is thinking"
+	await get_tree().create_timer(1).timeout
+	
+	var action = randi_range(1,4)
+	
+	if action == 1 or 2: #attack action
+		var current_path = tilemap.get_path_to_player( global_position ,player.global_position) 
+		var moved = 0
+		
+		
+		
+		if current_path.size() > 1:
+			$"/root/Global".occupied_cells.erase(current_cell)
+			for size in range(1, current_path.size()):
+				if !player_inrange:
+					if moved < 6:
+						var next_tile = current_path[size]
+						if $"/root/Global".occupied_cells.has(next_tile):
+							global_position.x -= 95
+							moved += 1
+						else:
+							var targetpos = tilemap.to_global(tilemap.map_to_local(next_tile))
+							global_position = targetpos 
+							await get_tree().create_timer(0.5).timeout #makes the goblin wait half a second before moving
+							moved += 1
+					else:
+						pass
+				else:
+					pass
+		$"/root/Global".occupied_cells[current_cell] = true
+		$"/root/Global".assigned_text = "The goblin king attacks twice"
+		attack()
+		attack()
+		
+		$"/root/Global".enemy_turn = false
+		$"/root/Global".enemies_done += 1
+		has_action = false
+	
+	elif action == 3: #dodge action
+		armor = 15
+		$"/root/Global".assigned_text = "The goblin king dodges increasing its armor"
+		
+		$"/root/Global".enemy_turn = false
+		$"/root/Global".player_turn = true
+		has_action = false
+	
+	elif action == 4:  
+		$"/root/Global".assigned_text = "The goblin king summons minions!"
+		
+		summon_goblin(randi_range(-5,5),randi_range(-5,5))
+
+func cell_center():
+	var local_pos: Vector2 = tilemap.to_local(global_position)
+	var map_pos: Vector2i = tilemap.local_to_map(local_pos)
+	var centered_local_pos: Vector2 = tilemap.map_to_local(map_pos)
+	var centeredpose: Vector2 = tilemap.to_global(centered_local_pos)
+	
+	global_position = centeredpose
+
+func attack():
+	if player_inrange:
+		var attack_dice = randi_range(1,20) + attack_bonus
+		if attack_dice >= player.armor:
+			player.health -= attack_power
+			$"/root/Global".assigned_text = " you got hit by the goblins bow" 
+		else:
+			$"/root/Global".assigned_text = "goblin missed"
+	else:
+		$"/root/Global".assigned_text = "You are out of the goblin's range"
+	
+func _on_area_2d_area_shape_entered(_area_rid: RID, area: Area2D, _area_shape_index: int, _local_shape_index: int) -> void:
+	if area.is_in_group("player") && triggered == false:
+		$"/root/Global".in_combat = true
+		triggered = true
+		initiative = randi_range(1,20) + initiative_bonus
+		$"/root/Global".enemy_init = initiative
+		$"/root/Global".enemies.append(enemy)
+		
+
+
+func _on_attackrange_area_shape_entered(_area_rid: RID, area: Area2D, _area_shape_index: int, _local_shape_index: int) -> void:
+	if area.is_in_group("player"):
+		player_inrange = true
+
+
+func _on_attackrange_area_shape_exited(_area_rid: RID, area: Area2D, _area_shape_index: int, _local_shape_index: int) -> void:
+	if area != null:
+		if area.is_in_group("player"):
+			player_inrange = false
+
+func summon_goblin(posx, posy):
+	var load_goblin = load("res://goblin.tscn").instantiate()
+	
+	get_tree().add_child(load_goblin)
+	
+	load_goblin.position.x = posx * 95
+	load_goblin.position.y = posy * 95
+	

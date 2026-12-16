@@ -19,16 +19,10 @@ func _process(_delta: float) -> void:
 
 
 func _on_heal_pressed() -> void:
-	player.health += 7
+	player.health = player.max_health
 	used = true
 	player.last_respawn = global_position
 
-
-
-func _on_damage_pressed() -> void:
-	player.attack_damage += 3
-	used = true
-	player.last_respawn = global_position
 
 
 func _on_area_shape_entered(_area_rid: RID, area: Area2D, _area_shape_index: int, _local_shape_index: int) -> void:

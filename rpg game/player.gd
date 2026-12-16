@@ -18,6 +18,7 @@ var last_respawn: Vector2
 var equiped_spell: Node2D = null
 var equiped_weapon: Node = null
 var current_cell = null
+var Base_armor = 12
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -113,6 +114,7 @@ func _process(_delta: float) -> void:
 		current_cell = tilemap.local_to_map(tilemap.to_local(global_position))
 		if $"/root/Global".occupied_cells.has(current_cell):
 			position.y += speed
+			current_cell = tilemap.local_to_map(tilemap.to_local(global_position))
 		$"/root/Global".occupied_cells[current_cell] = true
 	elif move_up && moved < move_speed && $"/root/Global".player_turn:
 		$"/root/Global".occupied_cells.erase(current_cell)
@@ -122,6 +124,7 @@ func _process(_delta: float) -> void:
 		if $"/root/Global".occupied_cells.has(current_cell):
 			position.y += speed
 			moved += 1
+			current_cell = tilemap.local_to_map(tilemap.to_local(global_position))
 		$"/root/Global".occupied_cells[current_cell] = true
 	
 	if  $"/root/Global".player_turn == false:
@@ -183,7 +186,7 @@ func on_turn():
 			action = true
 			
 		elif dodge:
-			armor = 15
+			armor += 5 
 			
 			$"/root/Global".assigned_text = "armor increased for this turn"
 	if end:
@@ -193,7 +196,7 @@ func on_turn():
 		action = false
 		move_speed = 6
 		moved = 0
-		armor = 12
+		armor = Base_armor
 		$"/root/Global".assigned_text = "end of turn"
 	
 	

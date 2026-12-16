@@ -8,7 +8,7 @@ var can_talk_to_jim = false
 var fight_music_playing = false
 var village
 var start_area
-
+var cave
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -18,7 +18,6 @@ func _ready() -> void:
 	$Camera2D/pause_screen.hide()
 	$Jim/Speak.hide()
 
-@export var word_delay = 0.3
 
 func text_in_box():
 	$Camera2D/textbox/Text.text = $"/root/Global".assigned_text
@@ -27,6 +26,7 @@ func text_in_box():
 func _process(_delta: float) -> void:
 	start_area = get_tree().get_first_node_in_group("start_area")
 	village = get_tree().get_first_node_in_group("village")
+	cave = get_tree().get_first_node_in_group("cave")
 	var speak = Input.is_action_just_pressed("speak")
 	var dash = Input.is_action_just_pressed("dash")
 	var move_right = Input.is_action_just_pressed("Move_right")
@@ -164,6 +164,7 @@ func _on_village_door_area_shape_entered(_area_rid: RID, area: Area2D, _area_sha
 			get_tree().current_scene.add_child(village_load)
 			village_load.global_position.x = $player.global_position.x - 148
 			village_load.global_position.y = $player.global_position.y + 23
+			$player.last_respawn = $player.global_position
 
 
 func _on_village_exit_area_shape_entered(_area_rid: RID, area: Area2D, _area_shape_index: int, _local_shape_index: int) -> void:
@@ -175,8 +176,16 @@ func _on_village_exit_area_shape_entered(_area_rid: RID, area: Area2D, _area_sha
 			get_tree().current_scene.add_child(start_area_load)
 			start_area_load.global_position.x = -148
 			start_area_load.global_position.y = 23
+			$player.last_respawn = $player.global_position
 
 
 func _on_cave_entrance_area_shape_entered(_area_rid: RID, area: Area2D, _area_shape_index: int, _local_shape_index: int) -> void:
-	if area.is_in_group("player"):
-		
+	if cave == null:
+		if area.is_in_group("player"):
+			var cave_load = load("res://cave.tscn").instantiate()
+			start_area.queue_free()
+			$"/root/Global".in_combat = false
+			get_tree().current_scene.add_child(cave_load)
+			$player.last_respawn = $player.global_position
+			cave_load.global_position.x = $player.global_position.x - 148
+			cave_load.global_position.y = $player.global_position.y + 23

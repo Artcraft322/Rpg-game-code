@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://b4ckmu4ibxu7p"]
+
+[ext_resource type="Script" uid="uid://fkdx6c8iqmat" path="res://goblin_king.gd" id="1_11d03"]
+[ext_resource type="Texture2D" uid="uid://mnam7r0p73xe" path="res://goblin_king.png" id="2_ggecy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ky6y1"]
+size = Vector2(146, 157)
+
+[node name="Goblin_king" type="Area2D" unique_id=1941466595]
+script = ExtResource("1_11d03")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=375477103]
+position = Vector2(-1, 19.5)
+shape = SubResource("RectangleShape2D_ky6y1")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=844661133]
+texture_filter = 1
+scale = Vector2(12, 12)
+texture = ExtResource("2_ggecy")
