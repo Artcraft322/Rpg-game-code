@@ -3,17 +3,43 @@
 [ext_resource type="Script" uid="uid://fkdx6c8iqmat" path="res://goblin_king.gd" id="1_11d03"]
 [ext_resource type="Texture2D" uid="uid://mnam7r0p73xe" path="res://goblin_king.png" id="2_ggecy"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ky6y1"]
-size = Vector2(146, 157)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_11d03"]
+size = Vector2(50, 84)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ggecy"]
+size = Vector2(690, 735)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mwc1b"]
+size = Vector2(687, 734)
 
 [node name="Goblin_king" type="Area2D" unique_id=1941466595]
 script = ExtResource("1_11d03")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=375477103]
-position = Vector2(-1, 19.5)
-shape = SubResource("RectangleShape2D_ky6y1")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=844661133]
 texture_filter = 1
 scale = Vector2(12, 12)
 texture = ExtResource("2_ggecy")
+
+[node name="hp_display" type="Label" parent="." unique_id=401431315]
+offset_left = -28.0
+offset_top = -93.0
+offset_right = 35.0
+offset_bottom = -35.0
+theme_override_font_sizes/font_size = 24
+text = "8 hp"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1203807376]
+position = Vector2(-1, 1)
+shape = SubResource("RectangleShape2D_11d03")
+
+[node name="Area2D" type="Area2D" parent="CollisionShape2D" unique_id=345097703]
+
+[node name="detection range" type="CollisionShape2D" parent="CollisionShape2D/Area2D" unique_id=418780873]
+position = Vector2(19, 12)
+shape = SubResource("RectangleShape2D_ggecy")
+
+[node name="attackrange" type="Area2D" parent="." unique_id=281377334]
+
+[node name="attack_range" type="CollisionShape2D" parent="attackrange" unique_id=1177867937]
+position = Vector2(17.5, 13)
+shape = SubResource("RectangleShape2D_mwc1b")

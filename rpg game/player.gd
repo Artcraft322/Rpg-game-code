@@ -19,6 +19,11 @@ var equiped_spell: Node2D = null
 var equiped_weapon: Node = null
 var current_cell = null
 var Base_armor = 12
+var defeated_enemies = []
+var xp = 0
+
+#TODO finish the xp system
+#TODO make the defeated enemies system
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

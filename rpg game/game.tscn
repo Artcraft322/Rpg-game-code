@@ -26,7 +26,6 @@ size = Vector2(266.0001, 286)
 
 [node name="Game" type="Node2D" unique_id=1197229874]
 script = ExtResource("1_e2o6t")
-word_delay = null
 
 [node name="player" parent="." unique_id=619003774 instance=ExtResource("1_80nbo")]
 z_index = 1
@@ -35,6 +34,7 @@ position = Vector2(49, 507)
 [node name="Camera2D" type="Camera2D" parent="." unique_id=980014946]
 
 [node name="actions" type="Label" parent="Camera2D" unique_id=1897840515]
+z_index = 1
 offset_left = -574.0
 offset_top = -574.0
 offset_right = -332.0
