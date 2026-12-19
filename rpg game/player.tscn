@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bqlp5lgb4d5h7" path="res://player.gd" id="1_ij6vw"]
 [ext_resource type="Texture2D" uid="uid://b5cenognt4rbc" path="res://Knight.png" id="2_ghijl"]
+[ext_resource type="AudioStream" uid="uid://cybp4kwk10tk7" path="res://skyrim-skill-level-up.mp3" id="3_i3pqv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sjttf"]
 size = Vector2(284, 301)
@@ -83,7 +84,7 @@ scale = Vector2(150, 150)
 texture = SubResource("CanvasTexture_ky6y1")
 
 [node name="levelupScreen" type="Node2D" parent="." unique_id=677167317]
-z_index = 20
+z_index = 32
 
 [node name="Sprite2D" type="Sprite2D" parent="levelupScreen" unique_id=2007272217]
 modulate = Color(0.35819465, 0.36248535, 0.33662888, 1)
@@ -171,7 +172,12 @@ attack range"
 horizontal_alignment = 1
 metadata/_edit_use_anchors_ = true
 
+[node name="levelup_sound" type="AudioStreamPlayer" parent="." unique_id=1437004122]
+process_mode = 3
+stream = ExtResource("3_i3pqv")
+
 [connection signal="area_shape_entered" from="attack" to="." method="_on_attack_area_shape_entered"]
 [connection signal="area_shape_exited" from="attack" to="." method="_on_attack_area_shape_exited"]
 [connection signal="pressed" from="Deathscreen/Retry" to="." method="_on_retry_pressed"]
 [connection signal="pressed" from="levelupScreen/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="levelupScreen/Button2" to="." method="_on_button_2_pressed"]

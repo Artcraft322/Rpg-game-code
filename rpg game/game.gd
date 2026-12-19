@@ -80,7 +80,7 @@ func _process(_delta: float) -> void:
 	for enemie in $"/root/Global".enemies:
 		if is_instance_valid(enemie):
 			if enemie.health <= 0 && enemie.is_inside_tree():
-				$"/root/Global".occupied_cells[enemie.current_cell] = false
+				$"/root/Global".occupied_cells.erase(enemie.current_cell)
 				enemie.global_position.x += 10000
 				$"/root/Global".enemies.erase(enemie.enemy)
 				enemie.queue_free()

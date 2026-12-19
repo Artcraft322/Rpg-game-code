@@ -54,7 +54,8 @@ E: end turn"
 z_index = 31
 
 [node name="Text" type="Label" parent="Camera2D/textbox" unique_id=929409668]
-z_index = 24
+z_index = 32
+z_as_relative = false
 offset_left = -491.0
 offset_top = 375.0
 offset_right = 376.0

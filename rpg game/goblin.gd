@@ -105,8 +105,20 @@ func attack():
 	if player_inrange:
 		var attack_dice = randi_range(1,20) + attack_bonus
 		if attack_dice >= player.armor:
-			player.health -= attack_power
-			$"/root/Global".assigned_text = " you got hit by the goblin's dagger "
+			if player.rage_unlocked:
+				if player.rage:
+					player.health -= attack_power / 2
+					$"/root/Global".assigned_text = """ you got hit by the goblin's dagger
+					damage reduced by rage"""
+					player.rage = false
+				else:
+					player.health -= attack_power
+					$"/root/Global".assigned_text = """ you got hit by the goblin's dagger
+					rage activated"""
+					player.rage = true
+			else:
+				player.health -= attack_power
+				$"/root/Global".assigned_text = " you got hit by the goblin's dagger "
 		else:
 			$"/root/Global".assigned_text = "goblin missed"
 	else:

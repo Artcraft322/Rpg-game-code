@@ -20,10 +20,12 @@ var equiped_weapon: Node = null
 var current_cell = null
 var Base_armor = 12
 var defeated_enemies = []
-var xp = 0
+var xp = 15
 var level = 0 
 var rage_unlocked = false
 var rage = false
+var sneak_unlocked = false
+var sneak_active = false
 
 #TODO finish the xp system
 #TODO make the defeated enemies system
@@ -60,6 +62,7 @@ func _process(_delta: float) -> void:
 		health += 5
 		level = 1
 		$levelupScreen.show()
+		$levelup_sound.play()
 		get_tree().paused = true
 	
 	if tilemap == null:
@@ -151,6 +154,8 @@ func _process(_delta: float) -> void:
 		initiative = randi_range(1,20) + initiative_bonus
 		initiated = true
 		$"/root/Global".player_init = initiative
+		if sneak_unlocked == true:
+			sneak_active = true
 	
 	
 	if $"/root/Global".in_combat && initiated && $"/root/Global".player_turn:
@@ -221,10 +226,23 @@ func attackfunc():
 	var attack_power = randi_range(1, 20) + attack_bonus
 	
 	
+	
 	if attack_power >= enemy_in_attack.armor:
-		enemy_in_attack.health -= attack_damage
-		$"/root/Global".assigned_text = "hit for " + str(attack_power) + " " + str(enemy_in_attack.health) + "hp remaining"
+		
+		if sneak_active:
+			attack_damage *= 2
+			enemy_in_attack.health -= attack_damage
+			attack_damage /= 2
+			sneak_active = false
+			$"/root/Global".assigned_text = "hit for " + str(attack_power) + """ 
+			sneak attack!!! """
+		else:
+			enemy_in_attack.health -= attack_damage
+			$"/root/Global".assigned_text = "hit for " + str(attack_power)
+		
 	else:
+		if sneak_unlocked && sneak_active:
+			sneak_active = false
 		$"/root/Global".assigned_text = "miss for " + str(attack_power)
 	
 	
@@ -267,3 +285,11 @@ func _on_button_pressed() -> void:
 	if level == 1:
 		rage_unlocked = true
 		get_tree().paused = false
+		$levelupScreen.hide()
+
+
+func _on_button_2_pressed() -> void:
+	if level == 1:
+		sneak_unlocked = true
+		get_tree().paused = false
+		$levelupScreen.hide()
