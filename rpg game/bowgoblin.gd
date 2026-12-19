@@ -7,6 +7,7 @@ var player_inrange = false
 @export var health = 8
 @export var max_health = 8
 @export var armor = 12
+@export var xp_value = 5
 var tilemap = null
 var player = null
 var has_action = false
@@ -14,7 +15,7 @@ var current_cell = null
 var triggered = false
 var enemy = self
 var spawn
-#TODO finish occupied
+var gave_xp = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -44,7 +45,9 @@ func _process(_delta: float) -> void:
 				
 	
 	$hp_display.text = str(health) + "hp"
-	
+	if health <= 0 && gave_xp == false:
+		player.xp += xp_value
+		gave_xp = true
 
 func on_turn():
 	$"/root/Global".assigned_text = " Goblin is thinking"

@@ -15,6 +15,7 @@ var current_cell = null
 var triggered = false
 var enemy = self
 var spawn
+var gave_xp = false
 #TODO finish occupied
 
 # Called when the node enters the scene tree for the first time.
@@ -47,8 +48,9 @@ func _process(_delta: float) -> void:
 	player = get_tree().get_first_node_in_group("player")
 	$hp_display.text = str(health) + "hp"
 	
-	if health == 0:
+	if health <= 0 && gave_xp == false:
 		player.xp += xp_value
+		gave_xp = true
 
 func on_turn():
 	$"/root/Global".assigned_text = " Goblin is thinking"

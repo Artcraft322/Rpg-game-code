@@ -13,6 +13,8 @@ size = Vector2(95, 136)
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_ky6y1"]
 
+[sub_resource type="CanvasTexture" id="CanvasTexture_sjttf"]
+
 [node name="player" type="Area2D" unique_id=1452313128 groups=["player"]]
 script = ExtResource("1_ij6vw")
 armor = 14
@@ -80,6 +82,96 @@ z_index = 11
 scale = Vector2(150, 150)
 texture = SubResource("CanvasTexture_ky6y1")
 
+[node name="levelupScreen" type="Node2D" parent="." unique_id=677167317]
+z_index = 20
+
+[node name="Sprite2D" type="Sprite2D" parent="levelupScreen" unique_id=2007272217]
+modulate = Color(0.35819465, 0.36248535, 0.33662888, 1)
+z_index = 20
+position = Vector2(1.5000305, -0.49996948)
+scale = Vector2(1212.9999, 1158.9999)
+texture = SubResource("CanvasTexture_sjttf")
+
+[node name="Label" type="Label" parent="levelupScreen" unique_id=854664040]
+z_index = 20
+offset_left = -169.0
+offset_top = -474.0
+offset_right = 169.0
+offset_bottom = -381.0
+theme_override_font_sizes/font_size = 32
+text = "Leveled up
+increased max health"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="levelupScreen" unique_id=1152680664]
+process_mode = 2
+z_index = 20
+offset_left = -480.0
+offset_top = 366.0
+offset_right = -257.0
+offset_bottom = 441.0
+theme_override_font_sizes/font_size = 48
+text = "This"
+
+[node name="Button2" type="Button" parent="levelupScreen" unique_id=1406174224]
+process_mode = 2
+z_index = 20
+offset_left = -127.0
+offset_top = 360.0
+offset_right = 96.0
+offset_bottom = 435.0
+theme_override_font_sizes/font_size = 48
+text = "This"
+
+[node name="Button3" type="Button" parent="levelupScreen" unique_id=702901109]
+process_mode = 2
+z_index = 20
+offset_left = 266.0
+offset_top = 373.0
+offset_right = 489.0
+offset_bottom = 448.0
+theme_override_font_sizes/font_size = 48
+text = "This"
+
+[node name="Label2" type="Label" parent="levelupScreen" unique_id=535522701]
+z_index = 20
+offset_left = -460.0
+offset_top = 136.0
+offset_right = -262.0
+offset_bottom = 179.0
+text = "BARBARIAN
+RAGE:
+gain resistance
+after taking damage"
+horizontal_alignment = 1
+
+[node name="Label3" type="Label" parent="levelupScreen" unique_id=43832032]
+z_index = 20
+offset_left = -97.0
+offset_top = 142.0
+offset_right = 101.0
+offset_bottom = 217.0
+text = "ROGUE
+SNEAK ATTACK:
+deal extra
+damage on the first turn"
+horizontal_alignment = 1
+
+[node name="Label4" type="Label" parent="levelupScreen" unique_id=1940166964]
+z_index = 20
+offset_left = 275.0
+offset_top = 138.0
+offset_right = 473.0
+offset_bottom = 213.0
+text = "SAMURAI
+LONG STRIKE:
+Increases
+sword
+attack range"
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
 [connection signal="area_shape_entered" from="attack" to="." method="_on_attack_area_shape_entered"]
 [connection signal="area_shape_exited" from="attack" to="." method="_on_attack_area_shape_exited"]
 [connection signal="pressed" from="Deathscreen/Retry" to="." method="_on_retry_pressed"]
+[connection signal="pressed" from="levelupScreen/Button" to="." method="_on_button_pressed"]

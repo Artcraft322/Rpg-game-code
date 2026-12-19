@@ -21,12 +21,16 @@ var current_cell = null
 var Base_armor = 12
 var defeated_enemies = []
 var xp = 0
+var level = 0 
+var rage_unlocked = false
+var rage = false
 
 #TODO finish the xp system
 #TODO make the defeated enemies system
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	$levelupScreen.hide()
 	tilemap = get_tree().get_first_node_in_group("path")
 	cell_center()
 	$Deathscreen.hide()
@@ -51,6 +55,12 @@ func _process(_delta: float) -> void:
 	if equiped_weapon != null:
 		equiped_weapon.global_position = $weaponslot.global_position
 	
+	if level == 0 && xp == 20:
+		max_health += 5
+		health += 5
+		level = 1
+		$levelupScreen.show()
+		get_tree().paused = true
 	
 	if tilemap == null:
 		tilemap = get_tree().get_first_node_in_group("path")
@@ -172,6 +182,7 @@ func on_turn():
 			if equiped_spell.total_uses > equiped_spell.used:
 				equiped_spell.using = true
 				action = true
+				$"/root/Global".assigned_text = equiped_spell.use_text
 			else:
 				$"/root/Global".assigned_text = "no uses left"
 		elif use_spell:
@@ -250,3 +261,9 @@ func _on_retry_pressed() -> void:
 	for layer in get_tree().get_nodes_in_group("solid"):
 		for cell in layer.get_used_cells():
 			$"/root/Global".occupied_cells[cell] = true
+
+
+func _on_button_pressed() -> void:
+	if level == 1:
+		rage_unlocked = true
+		get_tree().paused = false

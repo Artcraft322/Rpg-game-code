@@ -4,6 +4,7 @@ extends Area2D
 var used = 0
 var using = false
 var player
+var use_text = "healed 3"
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	$equipe.hide()

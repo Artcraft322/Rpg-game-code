@@ -4,7 +4,6 @@
 [ext_resource type="Script" uid="uid://bew1wbb58p5yh" path="res://tile_map_layer.gd" id="2_dnhvd"]
 [ext_resource type="Texture2D" uid="uid://bo5d20hchk5uf" path="res://Stonewall.png" id="2_shk3w"]
 [ext_resource type="PackedScene" uid="uid://ckf0lqsd73imp" path="res://damage_up.tscn" id="3_shk3w"]
-[ext_resource type="PackedScene" uid="uid://chdi1ltiodvun" path="res://door.tscn" id="4_xtwoi"]
 [ext_resource type="PackedScene" uid="uid://dk34unqrhqdbj" path="res://goblin.tscn" id="5_dnhvd"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_23xot"]
@@ -38,10 +37,6 @@ tile_set = SubResource("TileSet_sjttf")
 [node name="damage up" parent="." unique_id=425478304 instance=ExtResource("3_shk3w")]
 position = Vector2(8.833334, 184)
 scale = Vector2(0.5, 0.5)
-
-[node name="Door" parent="." unique_id=462338726 instance=ExtResource("4_xtwoi")]
-position = Vector2(-208, -144)
-scale = Vector2(1, 1)
 
 [node name="goblin" parent="." unique_id=1634347392 instance=ExtResource("5_dnhvd")]
 position = Vector2(-247.5, -72.333336)

@@ -7,6 +7,7 @@ var using = false
 var time_left = 0
 var time_down = false
 var player
+var use_text = "Damage increased"
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	$equipe.hide()
