@@ -12,6 +12,7 @@ var player = null
 var has_action = false
 var current_cell = null
 var triggered = false
+var xp_value = 50
 var enemy = self
 var spawn
 #TODO finish occupied

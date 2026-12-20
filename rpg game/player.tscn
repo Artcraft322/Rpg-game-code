@@ -16,6 +16,10 @@ size = Vector2(95, 136)
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_sjttf"]
 
+[sub_resource type="CanvasTexture" id="CanvasTexture_epmtf"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_ux8yg"]
+
 [node name="player" type="Area2D" unique_id=1452313128 groups=["player"]]
 script = ExtResource("1_ij6vw")
 armor = 14
@@ -84,6 +88,7 @@ scale = Vector2(150, 150)
 texture = SubResource("CanvasTexture_ky6y1")
 
 [node name="levelupScreen" type="Node2D" parent="." unique_id=677167317]
+visible = false
 z_index = 32
 
 [node name="Sprite2D" type="Sprite2D" parent="levelupScreen" unique_id=2007272217]
@@ -176,8 +181,67 @@ metadata/_edit_use_anchors_ = true
 process_mode = 3
 stream = ExtResource("3_i3pqv")
 
+[node name="inventory_menu" type="Node2D" parent="." unique_id=1457937183]
+
+[node name="backround" type="Sprite2D" parent="inventory_menu" unique_id=241437922]
+modulate = Color(0, 0.24259719, 0.23966503, 1)
+z_index = 32
+position = Vector2(0, 2)
+scale = Vector2(1188, 1184)
+texture = SubResource("CanvasTexture_epmtf")
+
+[node name="Inventory" type="Button" parent="inventory_menu" unique_id=610181802]
+process_mode = 2
+z_index = 32
+offset_left = -450.0
+offset_top = -494.0
+offset_right = -262.0
+offset_bottom = -432.0
+theme_override_font_sizes/font_size = 32
+text = "INVENTORY"
+
+[node name="quests" type="Button" parent="inventory_menu" unique_id=1996767086]
+process_mode = 2
+z_index = 32
+offset_left = 221.0
+offset_top = -488.0
+offset_right = 349.0
+offset_bottom = -425.0
+theme_override_font_sizes/font_size = 32
+text = "QUESTS"
+
+[node name="inventory" type="Node2D" parent="inventory_menu" unique_id=195113261]
+
+[node name="Sprite2D" type="Sprite2D" parent="inventory_menu/inventory" unique_id=1058943348]
+modulate = Color(0, 0.12799358, 0.12449207, 1)
+z_index = 32
+position = Vector2(23.999954, 60)
+scale = Vector2(954, 986)
+texture = SubResource("CanvasTexture_ux8yg")
+
+[node name="Equipement" type="Label" parent="inventory_menu/inventory" unique_id=1392777981]
+z_index = 33
+offset_left = -373.0
+offset_top = -366.0
+offset_right = -224.0
+offset_bottom = -321.0
+theme_override_font_sizes/font_size = 32
+text = "Equipment:"
+
+[node name="Abilities" type="Label" parent="inventory_menu/inventory" unique_id=1939162624]
+z_index = 32
+offset_left = 216.0
+offset_top = -371.0
+offset_right = 339.0
+offset_bottom = -326.0
+theme_override_font_sizes/font_size = 32
+text = "Abilities:"
+
+[node name="Quests" type="Node2D" parent="inventory_menu" unique_id=1177070240]
+
 [connection signal="area_shape_entered" from="attack" to="." method="_on_attack_area_shape_entered"]
 [connection signal="area_shape_exited" from="attack" to="." method="_on_attack_area_shape_exited"]
 [connection signal="pressed" from="Deathscreen/Retry" to="." method="_on_retry_pressed"]
 [connection signal="pressed" from="levelupScreen/Button" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="levelupScreen/Button2" to="." method="_on_button_2_pressed"]
+[connection signal="pressed" from="inventory_menu/Inventory" to="." method="_on_inventory_pressed"]

@@ -173,6 +173,27 @@ position = Vector2(50.666668, 48)
 position = Vector2(-5440.6665, -1040)
 shape = SubResource("RectangleShape2D_ky6y1")
 
+[node name="The_farmer" type="Area2D" parent="." unique_id=1147622751]
+position = Vector2(636, -2002)
+
+[node name="Sprite2D" type="Sprite2D" parent="The_farmer" unique_id=287191711]
+texture_filter = 1
+position = Vector2(-3952.9998, -1414)
+scale = Vector2(5, 5)
+texture = ExtResource("9_vef74")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="The_farmer" unique_id=708118427]
+position = Vector2(-3956, -1435)
+shape = SubResource("RectangleShape2D_sjttf")
+
+[node name="Speak" type="Label" parent="The_farmer" unique_id=60361993]
+offset_left = -3612.0
+offset_top = -1059.0
+offset_right = -3486.0
+offset_bottom = -1014.0
+theme_override_font_sizes/font_size = 32
+text = "E: speak"
+
 [connection signal="pressed" from="Camera2D/pause_screen/continue" to="." method="_on_continue_pressed"]
 [connection signal="pressed" from="Camera2D/pause_screen/quit" to="." method="_on_quit_pressed"]
 [connection signal="area_shape_entered" from="Jim" to="." method="_on_jim_area_shape_entered"]
@@ -181,3 +202,4 @@ shape = SubResource("RectangleShape2D_ky6y1")
 [connection signal="area_shape_entered" from="village_door" to="." method="_on_village_door_area_shape_entered"]
 [connection signal="area_shape_entered" from="village_exit" to="." method="_on_village_exit_area_shape_entered"]
 [connection signal="area_shape_entered" from="cave_entrance" to="." method="_on_cave_entrance_area_shape_entered"]
+[connection signal="area_entered" from="The_farmer" to="." method="_on_the_farmer_area_entered"]

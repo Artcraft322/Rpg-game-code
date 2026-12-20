@@ -20,7 +20,7 @@ var equiped_weapon: Node = null
 var current_cell = null
 var Base_armor = 12
 var defeated_enemies = []
-var xp = 15
+var xp = 0
 var level = 0 
 var rage_unlocked = false
 var rage = false
@@ -37,6 +37,7 @@ func _ready() -> void:
 	cell_center()
 	$Deathscreen.hide()
 	last_respawn = global_position
+	$inventory_menu.hide()
 	
 	for layer in get_tree().get_nodes_in_group("solid"):
 		for cell in layer.get_used_cells():
@@ -52,18 +53,50 @@ func _process(_delta: float) -> void:
 	var move_left = Input.is_action_just_pressed("Move_left")
 	var move_up = Input.is_action_just_pressed("Move_up")
 	var move_down = Input.is_action_just_pressed("Move_down")
+	var inventory = Input.is_action_just_pressed("open_inventory")
 	if equiped_spell != null:
 		equiped_spell.global_position = $spellslot.global_position
 	if equiped_weapon != null:
 		equiped_weapon.global_position = $weaponslot.global_position
+		
+	if inventory:
+		$inventory_menu.show()
+		$inventory_menu/inventory.hide()
+		$inventory_menu/Quests.hide()
+		get_tree().paused = true
 	
-	if level == 0 && xp == 20:
+	if level == 0 && xp >= 20 && $"/root/Global".in_combat == false:
 		max_health += 5
 		health += 5
 		level = 1
 		$levelupScreen.show()
 		$levelup_sound.play()
 		get_tree().paused = true
+	elif level == 1 && xp >= 55 && $"/root/Global".in_combat == false:
+		max_health += 5
+		health += 5
+		level = 2
+		$levelupScreen.show()
+		$levelup_sound.play()
+		if rage_unlocked:
+			$levelupScreen/Label.text += """
+			Damage increased by one"""
+			$levelupScreen/Button.hide()
+			$levelupScreen/Button3.hide()
+			$levelupScreen/Label2.hide()
+			$levelupScreen/Label3.hide()
+			$levelupScreen/Label4.hide()
+			$levelupScreen/Button2.text = "continue"
+			attack_damage += 1
+		get_tree().paused = true
+	
+	if equiped_weapon != null:
+		$inventory_menu/inventory/Equipement.text = """ Equipement:
+		""" + str(equiped_weapon)
+	if equiped_spell != null:
+		$inventory_menu/inventory/Abilities.text += """
+		""" + str(equiped_spell)
+	
 	
 	if tilemap == null:
 		tilemap = get_tree().get_first_node_in_group("path")
@@ -293,3 +326,10 @@ func _on_button_2_pressed() -> void:
 		sneak_unlocked = true
 		get_tree().paused = false
 		$levelupScreen.hide()
+	elif level == 2:
+		get_tree().paused = false
+		$levelupScreen.hide()
+
+
+func _on_inventory_pressed() -> void:
+	$inventory_menu/inventory.show()

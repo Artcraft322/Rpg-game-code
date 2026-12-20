@@ -5,6 +5,8 @@ var camera_speed = 95
 var current_text: String
 var jim_talked = 0
 var can_talk_to_jim = false
+var farmer_talked = 0
+var can_talk_to_farmer = false
 var fight_music_playing = false
 var village
 var start_area
@@ -109,14 +111,25 @@ func _process(_delta: float) -> void:
 		$Camera2D/pause_screen.show()
 		get_tree().paused = true
 	
+	
+	
 	if can_talk_to_jim && $"/root/Global".in_combat == false:
 		if speak && jim_talked == 0:
 			$"/root/Global".assigned_text = "Hello there, my name is jim"
 			jim_talked = 1
 		elif speak && jim_talked == 1:
 			$"/root/Global".assigned_text = "The village is right up this path"
+			jim_talked = 2
 		elif speak && jim_talked == 2:
 			$"/root/Global".assigned_text = "Their is a cave towards your left"
+	
+	if can_talk_to_farmer && $"/root/Global".in_combat == false:
+		#TODO replace his sprite
+		if speak && farmer_talked == 0:
+			$"/root/Global".assigned_text = "Hi, I'm a farmer"
+			farmer_talked = 1
+		elif speak && farmer_talked == 1:
+			$"/root/Global".assigned_text = "I lost my chickens could you find them for me?"
 	
 	if $"/root/Global".in_combat && fight_music_playing == false:
 		$fightmusic.play()
@@ -189,3 +202,10 @@ func _on_cave_entrance_area_shape_entered(_area_rid: RID, area: Area2D, _area_sh
 			$player.last_respawn = $player.global_position
 			cave_load.global_position.x = $player.global_position.x - 148
 			cave_load.global_position.y = $player.global_position.y + 23
+
+
+func _on_the_farmer_area_entered(area: Area2D) -> void:
+	if area != null:
+		if area.is_in_group("player"):
+			$The_farmer/Speak.show()
+			can_talk_to_farmer = true

@@ -16,7 +16,6 @@ var triggered = false
 var enemy = self
 var spawn
 var gave_xp = false
-#TODO finish occupied
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
