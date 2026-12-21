@@ -27,7 +27,9 @@ var rage = false
 var sneak_unlocked = false
 var sneak_active = false
 var inventory_open = false
-var defeated_Kingawaaw = false
+var defeated_King = false
+var spell_name: String
+var weapon_name: String
 
 #TODO finish the xp system
 #TODO make the defeated enemies system
@@ -66,7 +68,13 @@ func _process(_delta: float) -> void:
 		$inventory_menu/inventory.hide()
 		$inventory_menu/Quests.hide()
 		inventory_open = true
-		get_tree().paused = true
+		if equiped_weapon != null:
+			$inventory_menu/inventory/Equipement.text += """
+			""" + weapon_name
+		if equiped_spell != null:
+			$inventory_menu/inventory/Equipement.text += """
+			""" + spell_name
+			get_tree().paused = true
 	elif inventory && inventory_open == true:
 		print("Close")
 		get_tree().paused = false
@@ -98,12 +106,7 @@ func _process(_delta: float) -> void:
 			attack_damage += 1
 		get_tree().paused = true
 	
-	if equiped_weapon != null:
-		$inventory_menu/inventory/Equipement.text += """
-		""" + str(equiped_weapon)
-	if equiped_spell != null:
-		$inventory_menu/inventory/Equipement.text += """
-		""" + str(equiped_spell)
+
 	
 	
 	if tilemap == null:
@@ -242,11 +245,9 @@ func on_turn():
 		elif attack:
 			if is_enemy_in_attack == true:
 				attackfunc()
-				
+				action = true
 			else:
 				$"/root/Global".assigned_text = "no one in range"
-			action = true
-			
 		elif dodge:
 			armor += 5 
 			

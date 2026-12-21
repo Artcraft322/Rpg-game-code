@@ -56,11 +56,11 @@ func on_turn():
 	
 	var action = randi_range(1,3)
 	
-	if action == 1 or 2: #attack action
+	if action == 1 or action == 2: #attack action
 		var current_path = tilemap.get_path_to_player( global_position ,player.global_position) 
 		var moved = 0
 		
-		
+		armor = 12
 		
 		if current_path.size() > 1:
 			$"/root/Global".occupied_cells.erase(current_cell)
@@ -88,10 +88,12 @@ func on_turn():
 		has_action = false
 	
 	elif action == 3: #dodge action
-		armor = 18
+		armor = 15
 		$"/root/Global".assigned_text = "goblin dodges increasing its armor"
 		
 		$"/root/Global".enemy_turn = false
+		
+		$"/root/Global".enemies_done += 1
 		$"/root/Global".player_turn = true
 		has_action = false
 	
@@ -121,7 +123,7 @@ func attack():
 					player.rage = true
 			else:
 				player.health -= attack_power
-				$"/root/Global".assigned_text = " you got hit by the goblin's dagger "
+				$"/root/Global".assigned_text = " you got hit by the goblin's bow "
 		else:
 			$"/root/Global".assigned_text = "goblin missed"
 	else:

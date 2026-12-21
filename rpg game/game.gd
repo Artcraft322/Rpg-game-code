@@ -29,6 +29,7 @@ func _process(_delta: float) -> void:
 	start_area = get_tree().get_first_node_in_group("start_area")
 	village = get_tree().get_first_node_in_group("village")
 	cave = get_tree().get_first_node_in_group("cave")
+	print(village)
 	var speak = Input.is_action_just_pressed("speak")
 	var dash = Input.is_action_just_pressed("dash")
 	var move_right = Input.is_action_just_pressed("Move_right")
@@ -175,6 +176,7 @@ func _on_village_door_area_shape_entered(_area_rid: RID, area: Area2D, _area_sha
 			$"/root/Global".in_combat = false
 			$"/root/Global".enemies = []
 			get_tree().current_scene.add_child(village_load)
+			
 			village_load.global_position.x = $player.global_position.x - 148
 			village_load.global_position.y = $player.global_position.y + 23
 			$player.last_respawn = $player.global_position
@@ -190,6 +192,7 @@ func _on_village_exit_area_shape_entered(_area_rid: RID, area: Area2D, _area_sha
 			start_area_load.global_position.x = -148
 			start_area_load.global_position.y = 23
 			$player.last_respawn = $player.global_position
+
 
 
 func _on_cave_entrance_area_shape_entered(_area_rid: RID, area: Area2D, _area_shape_index: int, _local_shape_index: int) -> void:
@@ -209,3 +212,10 @@ func _on_the_farmer_area_entered(area: Area2D) -> void:
 		if area.is_in_group("player"):
 			$The_farmer/Speak.show()
 			can_talk_to_farmer = true
+
+
+func _on_the_farmer_area_exited(area: Area2D) -> void:
+	if area != null:
+		if area.is_in_group("player"):
+			$The_farmer/Speak.hide()
+			can_talk_to_farmer = false

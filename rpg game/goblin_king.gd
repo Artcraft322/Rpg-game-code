@@ -14,6 +14,7 @@ var current_cell = null
 var triggered = false
 var xp_value = 50
 var enemy = self
+var gave_xp = false
 var spawn
 #TODO finish occupied
 
@@ -24,6 +25,7 @@ func _ready() -> void:
 		await  tree_entered
 	
 	await get_tree().physics_frame
+	
 	
 	tilemap = get_tree().get_first_node_in_group("path")
 	player = get_tree().get_first_node_in_group("player")
@@ -46,17 +48,25 @@ func _process(_delta: float) -> void:
 	
 	$hp_display.text = str(health) + "hp"
 	
-	if health <= 0:
+	if player.defeated_King == true:
+		gave_xp = true
+		health = 0 
+	
+	if health <= 0 && gave_xp == false:
 		$"/root/Global".assigned_text = "The goblin king has been defeated!!!"
+		player.xp += xp_value
+		gave_xp = true
+		player.defeated_King = true
 	
 
 func on_turn():
-	$"/root/Global".assigned_text = " Goblin is thinking"
+	$"/root/Global".assigned_text = " The goblin king is thinking"
 	await get_tree().create_timer(1).timeout
 	
 	var action = randi_range(1,4)
+	armor = 15
 	
-	if action == 1 or 2: #attack action
+	if action == 1 or action == 2: #attack action
 		var current_path = tilemap.get_path_to_player( global_position ,player.global_position) 
 		var moved = 0
 		
@@ -83,23 +93,24 @@ func on_turn():
 		$"/root/Global".occupied_cells[current_cell] = true
 		$"/root/Global".assigned_text = "The goblin king attacks twice"
 		attack()
-		attack()
 		
 		$"/root/Global".enemy_turn = false
 		$"/root/Global".enemies_done += 1
 		has_action = false
 	
 	elif action == 3: #dodge action
-		armor = 15
+		armor = 17
 		$"/root/Global".assigned_text = "The goblin king dodges increasing its armor"
 		
 		$"/root/Global".enemy_turn = false
 		$"/root/Global".player_turn = true
+		$"/root/Global".enemies_done += 1
 		has_action = false
 	
 	elif action == 4:  
 		$"/root/Global".assigned_text = "The goblin king summons minions!"
-		
+		$"/root/Global".enemies_done += 1
+		has_action = false
 		summon_goblin(randi_range(-5,5),randi_range(-5,5))
 
 func cell_center():
@@ -126,7 +137,7 @@ func attack():
 func summon_goblin(posx, posy):
 	var load_goblin = load("res://goblin.tscn").instantiate()
 	
-	get_tree().add_child(load_goblin)
+	get_tree().current_scene.add_child(load_goblin)
 	
 	load_goblin.position.x = posx * 95
 	load_goblin.position.y = posy * 95

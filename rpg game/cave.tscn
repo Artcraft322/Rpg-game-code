@@ -47,6 +47,5 @@ armor = 13
 [node name="music" type="AudioStreamPlayer" parent="." unique_id=255469771]
 
 [node name="Goblin_king" parent="." unique_id=1941466595 instance=ExtResource("6_dnhvd")]
-texture_filter = 1
 position = Vector2(-207.66667, -329.16666)
 scale = Vector2(0.25, 0.25)

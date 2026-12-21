@@ -2,6 +2,7 @@ extends Area2D
 
 @export var total_uses = 3
 var used = 0
+var equiped_spell = false
 var using = false
 var player
 var use_text = "healed 3"
@@ -11,7 +12,7 @@ func _ready() -> void:
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if using == true:
 		player.health += 3
 		used += 1
@@ -46,12 +47,20 @@ func _process(delta: float) -> void:
 				position.y -= player.speed
 				player.moved += 1
 		
+		
+		
 		if  $"/root/Global".player_turn == false:
 			player.moved = 0
 			player.move_speed = 6
+		
+	
+	if equiped_spell == true && player.equiped_spell != self:
+		equiped_spell = false
+		global_position = player.global_position
+		
 
 
-func _on_area_shape_entered(area_rid: RID, area: Area2D, area_shape_index: int, local_shape_index: int) -> void:
+func _on_area_shape_entered(_area_rid: RID, area: Area2D, _area_shape_index: int, _local_shape_index: int) -> void:
 	if area.is_in_group("player"):
 		$equipe.show()
 		player = area
@@ -64,4 +73,6 @@ func _on_area_exited(area: Area2D) -> void:
 
 func _on_equipe_pressed() -> void:
 	player.equiped_spell = self
+	equiped_spell = true
+	player.spell_name =  "cure wounds"
 	$equipe.hide()

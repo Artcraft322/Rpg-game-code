@@ -20,6 +20,8 @@ func _on_heal_pressed() -> void:
 	player.health = player.max_health
 	used = true
 	player.last_respawn = global_position
+	if player.equiped_spell != null:
+		player.equiped_spell.used = 0
 
 
 

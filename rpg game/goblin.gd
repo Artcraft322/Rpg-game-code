@@ -54,11 +54,12 @@ func _process(_delta: float) -> void:
 func on_turn():
 	$"/root/Global".assigned_text = " Goblin is thinking"
 	await get_tree().create_timer(1).timeout
-	
+	armor = 12
 	
 	var action = randi_range(1,3)
+	print(action)
 	
-	if action == 1 or 2: #attack action
+	if action == 1 or action == 2: #attack action
 		var current_path = tilemap.get_path_to_player( global_position ,player.global_position) 
 		var moved = 0
 		
@@ -84,9 +85,10 @@ func on_turn():
 		has_action = false
 	
 	elif action == 3: #dodge action
-		armor = 18
+		armor = 15
 		$"/root/Global".assigned_text = "goblin dodges increasing its armor"
 		
+		$"/root/Global".enemies_done += 1
 		$"/root/Global".enemy_turn = false
 		$"/root/Global".player_turn = true
 		has_action = false
