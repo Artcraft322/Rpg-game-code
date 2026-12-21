@@ -26,6 +26,8 @@ var rage_unlocked = false
 var rage = false
 var sneak_unlocked = false
 var sneak_active = false
+var inventory_open = false
+var defeated_Kingawaaw = false
 
 #TODO finish the xp system
 #TODO make the defeated enemies system
@@ -59,11 +61,17 @@ func _process(_delta: float) -> void:
 	if equiped_weapon != null:
 		equiped_weapon.global_position = $weaponslot.global_position
 		
-	if inventory:
+	if inventory && inventory_open == false:
 		$inventory_menu.show()
 		$inventory_menu/inventory.hide()
 		$inventory_menu/Quests.hide()
+		inventory_open = true
 		get_tree().paused = true
+	elif inventory && inventory_open == true:
+		print("Close")
+		get_tree().paused = false
+		inventory_open = false
+		$inventory_menu.hide()
 	
 	if level == 0 && xp >= 20 && $"/root/Global".in_combat == false:
 		max_health += 5
@@ -91,10 +99,10 @@ func _process(_delta: float) -> void:
 		get_tree().paused = true
 	
 	if equiped_weapon != null:
-		$inventory_menu/inventory/Equipement.text = """ Equipement:
+		$inventory_menu/inventory/Equipement.text += """
 		""" + str(equiped_weapon)
 	if equiped_spell != null:
-		$inventory_menu/inventory/Abilities.text += """
+		$inventory_menu/inventory/Equipement.text += """
 		""" + str(equiped_spell)
 	
 	
@@ -333,3 +341,4 @@ func _on_button_2_pressed() -> void:
 
 func _on_inventory_pressed() -> void:
 	$inventory_menu/inventory.show()
+	$inventory_menu/Quests.hide()

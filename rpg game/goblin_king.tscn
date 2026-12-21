@@ -12,7 +12,8 @@ size = Vector2(690, 735)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mwc1b"]
 size = Vector2(687, 734)
 
-[node name="Goblin_king" type="Area2D" unique_id=1941466595]
+[node name="Goblin_king" type="Area2D" unique_id=1941466595 groups=["enemy", "goblin"]]
+texture_filter = 1
 script = ExtResource("1_11d03")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=844661133]
@@ -43,3 +44,7 @@ shape = SubResource("RectangleShape2D_ggecy")
 [node name="attack_range" type="CollisionShape2D" parent="attackrange" unique_id=1177867937]
 position = Vector2(17.5, 13)
 shape = SubResource("RectangleShape2D_mwc1b")
+
+[connection signal="area_entered" from="CollisionShape2D/Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="area_entered" from="attackrange" to="." method="_on_attackrange_area_entered"]
+[connection signal="area_exited" from="attackrange" to="." method="_on_attackrange_area_exited"]

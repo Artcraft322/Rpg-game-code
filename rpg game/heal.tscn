@@ -7,7 +7,6 @@
 size = Vector2(125, 114)
 
 [node name="Heal" type="Area2D" unique_id=425478304]
-z_index = 25
 scale = Vector2(3, 3)
 script = ExtResource("1_fjnwt")
 

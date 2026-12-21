@@ -52,6 +52,7 @@ E: end turn"
 
 [node name="textbox" type="Node2D" parent="Camera2D" unique_id=1774067833]
 z_index = 31
+z_as_relative = false
 
 [node name="Text" type="Label" parent="Camera2D/textbox" unique_id=929409668]
 z_index = 32
@@ -64,7 +65,8 @@ theme_override_font_sizes/font_size = 30
 
 [node name="Sprite2D" type="Sprite2D" parent="Camera2D/textbox/Text" unique_id=1871566427]
 modulate = Color(0.09112144, 0.09112146, 0.09112144, 1)
-z_index = -20
+z_index = 30
+z_as_relative = false
 position = Vector2(409.49997, 76.000015)
 scale = Vector2(907.00006, 194.00003)
 texture = SubResource("CanvasTexture_ky6y1")
@@ -121,6 +123,8 @@ text = "Paused"
 position = Vector2(-143, 28)
 
 [node name="Heal" parent="." unique_id=425478304 instance=ExtResource("7_eow3j")]
+z_index = 15
+z_as_relative = false
 position = Vector2(-1782, 489)
 
 [node name="Jim" type="Area2D" parent="." unique_id=2045807278]

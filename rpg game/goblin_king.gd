@@ -121,25 +121,7 @@ func attack():
 	else:
 		$"/root/Global".assigned_text = "You are out of the goblin's range"
 	
-func _on_area_2d_area_shape_entered(_area_rid: RID, area: Area2D, _area_shape_index: int, _local_shape_index: int) -> void:
-	if area.is_in_group("player") && triggered == false:
-		$"/root/Global".in_combat = true
-		triggered = true
-		initiative = randi_range(1,20) + initiative_bonus
-		$"/root/Global".enemy_init = initiative
-		$"/root/Global".enemies.append(enemy)
-		
 
-
-func _on_attackrange_area_shape_entered(_area_rid: RID, area: Area2D, _area_shape_index: int, _local_shape_index: int) -> void:
-	if area.is_in_group("player"):
-		player_inrange = true
-
-
-func _on_attackrange_area_shape_exited(_area_rid: RID, area: Area2D, _area_shape_index: int, _local_shape_index: int) -> void:
-	if area != null:
-		if area.is_in_group("player"):
-			player_inrange = false
 
 func summon_goblin(posx, posy):
 	var load_goblin = load("res://goblin.tscn").instantiate()
@@ -149,3 +131,22 @@ func summon_goblin(posx, posy):
 	load_goblin.position.x = posx * 95
 	load_goblin.position.y = posy * 95
 	
+
+
+func _on_area_2d_area_entered(area: Area2D) -> void:
+	if area.is_in_group("player") && triggered == false:
+		$"/root/Global".in_combat = true
+		triggered = true
+		initiative = randi_range(1,20) + initiative_bonus
+		$"/root/Global".enemy_init = initiative
+		$"/root/Global".enemies.append(enemy)
+
+
+func _on_attackrange_area_entered(area: Area2D) -> void:
+	if area.is_in_group("player"):
+		player_inrange = true
+
+func _on_attackrange_area_exited(area: Area2D) -> void:
+	if area != null:
+		if area.is_in_group("player"):
+			player_inrange = false

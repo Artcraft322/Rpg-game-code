@@ -184,7 +184,7 @@ stream = ExtResource("3_i3pqv")
 [node name="inventory_menu" type="Node2D" parent="." unique_id=1457937183]
 
 [node name="backround" type="Sprite2D" parent="inventory_menu" unique_id=241437922]
-modulate = Color(0, 0.24259719, 0.23966503, 1)
+modulate = Color(0, 0.24313726, 0.23921569, 0.7882353)
 z_index = 32
 position = Vector2(0, 2)
 scale = Vector2(1188, 1184)
