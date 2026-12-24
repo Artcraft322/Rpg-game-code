@@ -88,7 +88,6 @@ scale = Vector2(150, 150)
 texture = SubResource("CanvasTexture_ky6y1")
 
 [node name="levelupScreen" type="Node2D" parent="." unique_id=677167317]
-visible = false
 z_index = 32
 
 [node name="Sprite2D" type="Sprite2D" parent="levelupScreen" unique_id=2007272217]
@@ -165,15 +164,15 @@ horizontal_alignment = 1
 
 [node name="Label4" type="Label" parent="levelupScreen" unique_id=1940166964]
 z_index = 20
-offset_left = 275.0
-offset_top = 138.0
-offset_right = 473.0
-offset_bottom = 213.0
-text = "SAMURAI
-LONG STRIKE:
-Increases
-sword
-attack range"
+offset_left = 268.0
+offset_top = 145.0
+offset_right = 466.0
+offset_bottom = 220.0
+text = "MONK
+FLURRY OF BLOWS:
+have an extra attack
+but damage reduced
+"
 horizontal_alignment = 1
 metadata/_edit_use_anchors_ = true
 
@@ -182,6 +181,7 @@ process_mode = 3
 stream = ExtResource("3_i3pqv")
 
 [node name="inventory_menu" type="Node2D" parent="." unique_id=1457937183]
+visible = false
 
 [node name="backround" type="Sprite2D" parent="inventory_menu" unique_id=241437922]
 modulate = Color(0, 0.24313726, 0.23921569, 0.7882353)
@@ -211,6 +211,7 @@ theme_override_font_sizes/font_size = 32
 text = "QUESTS"
 
 [node name="inventory" type="Node2D" parent="inventory_menu" unique_id=195113261]
+visible = false
 
 [node name="Sprite2D" type="Sprite2D" parent="inventory_menu/inventory" unique_id=1058943348]
 modulate = Color(0, 0.12799358, 0.12449207, 1)
@@ -244,4 +245,5 @@ text = "Abilities:"
 [connection signal="pressed" from="Deathscreen/Retry" to="." method="_on_retry_pressed"]
 [connection signal="pressed" from="levelupScreen/Button" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="levelupScreen/Button2" to="." method="_on_button_2_pressed"]
+[connection signal="pressed" from="levelupScreen/Button3" to="." method="_on_button_3_pressed"]
 [connection signal="pressed" from="inventory_menu/Inventory" to="." method="_on_inventory_pressed"]

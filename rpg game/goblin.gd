@@ -57,7 +57,6 @@ func on_turn():
 	armor = 12
 	
 	var action = randi_range(1,3)
-	print(action)
 	
 	if action == 1 or action == 2: #attack action
 		var current_path = tilemap.get_path_to_player( global_position ,player.global_position) 
@@ -141,5 +140,6 @@ func _on_attackrange_area_shape_entered(_area_rid: RID, area: Area2D, _area_shap
 
 
 func _on_attackrange_area_shape_exited(_area_rid: RID, area: Area2D, _area_shape_index: int, _local_shape_index: int) -> void:
-	if area.is_in_group("player"):
-		player_inrange = false
+	if area != null:
+		if area.is_in_group("player"):
+			player_inrange = false

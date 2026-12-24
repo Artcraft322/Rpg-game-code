@@ -13,7 +13,7 @@ size = Vector2(690, 735)
 size = Vector2(262, 258)
 
 [node name="goblin" type="Area2D" unique_id=1634347392 groups=["enemy", "goblin"]]
-z_index = 16
+z_index = 27
 script = ExtResource("1_u6mjv")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1179120259]

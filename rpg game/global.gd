@@ -48,6 +48,7 @@ func _process(_delta: float) -> void:
 		enemy_turn = false 
 		for enemy in enemies:
 			enemy.on_turn()
+			await  get_tree().create_timer(2.0).timeout
 	
 	if enemies == []:
 		in_combat = false

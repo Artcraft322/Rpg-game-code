@@ -10,6 +10,7 @@ const speed = 95
 @export var armor = 12
 var move_speed = 6
 var moved = 0
+var attacks = 0
 var action = false
 var is_enemy_in_attack = false
 var enemy_in_attack = null
@@ -26,6 +27,7 @@ var rage_unlocked = false
 var rage = false
 var sneak_unlocked = false
 var sneak_active = false
+var flurry_unlocked = false
 var inventory_open = false
 var defeated_King = false
 var spell_name: String
@@ -74,12 +76,24 @@ func _process(_delta: float) -> void:
 		if equiped_spell != null:
 			$inventory_menu/inventory/Equipement.text += """
 			""" + spell_name
-			get_tree().paused = true
-	elif inventory && inventory_open == true:
-		print("Close")
-		get_tree().paused = false
-		inventory_open = false
-		$inventory_menu.hide()
+		if rage_unlocked:
+			$inventory_menu/inventory/Abilities.text += """
+			""" + "rage"
+		if sneak_unlocked:
+			$inventory_menu/inventory/Abilities.text += """
+			""" + "sneak attack"
+		if flurry_unlocked:
+			$inventory_menu/inventory/Abilities.text += """
+			""" + "flurry of blows"
+		
+		get_tree().paused = true
+	
+	elif get_tree().paused == true:
+		if inventory && inventory_open == true:
+			print("Close")
+			get_tree().paused = false
+			inventory_open = false
+			$inventory_menu.hide()
 	
 	if level == 0 && xp >= 20 && $"/root/Global".in_combat == false:
 		max_health += 5
@@ -244,8 +258,13 @@ func on_turn():
 			$"/root/Global".assigned_text = "mouvement speed now 12 for this turn"
 		elif attack:
 			if is_enemy_in_attack == true:
-				attackfunc()
-				action = true
+				if attacks == 0:
+					attackfunc()
+					if flurry_unlocked == false:
+						action = true
+				if flurry_unlocked && attacks == 1:
+					attackfunc()
+					action = true
 			else:
 				$"/root/Global".assigned_text = "no one in range"
 		elif dodge:
@@ -257,6 +276,7 @@ func on_turn():
 		$"/root/Global".player_turn = false
 		$"/root/Global".enemy_turn = true
 		action = false
+		attacks = 0
 		move_speed = 6
 		moved = 0
 		armor = Base_armor
@@ -266,26 +286,40 @@ func on_turn():
 
 func attackfunc():
 	var attack_power = randi_range(1, 20) + attack_bonus
-	
+	attacks += 1
 	
 	
 	if attack_power >= enemy_in_attack.armor:
-		
-		if sneak_active:
+		if attack_power-attack_bonus == 20:
 			attack_damage *= 2
-			enemy_in_attack.health -= attack_damage
+			if sneak_active:
+				attack_damage *= 2
+				enemy_in_attack.health -= attack_damage
+				attack_damage /= 2
+				sneak_active = false
+				$"/root/Global".assigned_text = "Critical hit!!!" + """ 
+				sneak attack!!! """
+			else:
+				enemy_in_attack.health -= attack_damage
+				$"/root/Global".assigned_text = "Critical hit!!!"
 			attack_damage /= 2
-			sneak_active = false
-			$"/root/Global".assigned_text = "hit for " + str(attack_power) + """ 
-			sneak attack!!! """
+			
 		else:
-			enemy_in_attack.health -= attack_damage
-			$"/root/Global".assigned_text = "hit for " + str(attack_power)
-		
+			if sneak_active:
+				attack_damage *= 2
+				enemy_in_attack.health -= attack_damage
+				attack_damage /= 2
+				sneak_active = false
+				$"/root/Global".assigned_text = "hit for " + str(attack_power) + """ 
+				sneak attack!!! """
+			else:
+				enemy_in_attack.health -= attack_damage
+				$"/root/Global".assigned_text = "hit for " + str(attack_power)
+				
 	else:
 		if sneak_unlocked && sneak_active:
 			sneak_active = false
-		$"/root/Global".assigned_text = "miss for " + str(attack_power)
+		$"/root/Global".assigned_text = "missed for " + str(attack_power)
 	
 	
 
@@ -343,3 +377,11 @@ func _on_button_2_pressed() -> void:
 func _on_inventory_pressed() -> void:
 	$inventory_menu/inventory.show()
 	$inventory_menu/Quests.hide()
+
+
+func _on_button_3_pressed() -> void:
+	if level == 1:
+		flurry_unlocked = true
+		attack_damage -= 1
+		get_tree().paused = false
+		$levelupScreen.hide()

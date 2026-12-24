@@ -29,7 +29,6 @@ func _process(_delta: float) -> void:
 	start_area = get_tree().get_first_node_in_group("start_area")
 	village = get_tree().get_first_node_in_group("village")
 	cave = get_tree().get_first_node_in_group("cave")
-	print(village)
 	var speak = Input.is_action_just_pressed("speak")
 	var dash = Input.is_action_just_pressed("dash")
 	var move_right = Input.is_action_just_pressed("Move_right")

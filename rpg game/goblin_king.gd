@@ -126,11 +126,11 @@ func attack():
 		var attack_dice = randi_range(1,20) + attack_bonus
 		if attack_dice >= player.armor:
 			player.health -= attack_power
-			$"/root/Global".assigned_text = " you got hit by the goblins bow" 
+			$"/root/Global".assigned_text = " you got hit by the goblin king's bow" 
 		else:
-			$"/root/Global".assigned_text = "goblin missed"
+			$"/root/Global".assigned_text = "The goblin king missed"
 	else:
-		$"/root/Global".assigned_text = "You are out of the goblin's range"
+		$"/root/Global".assigned_text = "You are out of the goblin king's range"
 	
 
 
@@ -139,8 +139,8 @@ func summon_goblin(posx, posy):
 	
 	get_tree().current_scene.add_child(load_goblin)
 	
-	load_goblin.position.x = posx * 95
-	load_goblin.position.y = posy * 95
+	load_goblin.global_position.x =  global_position.x + posx * 95
+	load_goblin.global_position.y = global_position.y + posy * 95
 	
 
 
