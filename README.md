@@ -19,6 +19,8 @@ If you're not interested in editing/looking at the game in godot you can play th
 * **3** = dash
 * **4** = use spell
 * **E** = End turn
+* **TAB** = inventory
+* **ESC** = pause
 
 
 
