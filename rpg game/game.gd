@@ -130,6 +130,13 @@ func _process(_delta: float) -> void:
 			farmer_talked = 1
 		elif speak && farmer_talked == 1:
 			$"/root/Global".assigned_text = "I lost my chickens could you find them for me?"
+			$player.chicken_quest = true
+		elif $player.chicken_quest == true && $player.has_chickens == true or farmer_talked == 2:
+			$"/root/Global".assigned_text = "Thank you!  (No reward yet)"
+			$player.chicken_quest = false
+			$player.has_chickens = false
+			farmer_talked = 2
+		
 	
 	if $"/root/Global".in_combat && fight_music_playing == false:
 		$fightmusic.play()
@@ -170,41 +177,64 @@ func _on_fightmusic_finished() -> void:
 func _on_village_door_area_shape_entered(_area_rid: RID, area: Area2D, _area_shape_index: int, _local_shape_index: int) -> void:
 	if village == null:
 		if area.is_in_group("player"):
-			var village_load = load("res://village_map.tscn").instantiate()
-			start_area.queue_free()
-			$"/root/Global".in_combat = false
-			$"/root/Global".enemies = []
-			get_tree().current_scene.add_child(village_load)
+			call_deferred("village_load")
+
+
+func village_load():
+	var village_load = load("res://village_map.tscn").instantiate()
+	start_area.clear()
+	start_area.queue_free()
+	
+	$"/root/Global".in_combat = false
+	$"/root/Global".enemies = []
+	get_tree().current_scene.add_child(village_load)
 			
-			village_load.global_position.x = $player.global_position.x - 148
-			village_load.global_position.y = $player.global_position.y + 23
-			$player.last_respawn = $player.global_position
+	village_load.global_position.x = $player.global_position.x - 148
+	village_load.global_position.y = $player.global_position.y + 23
+	$player.last_respawn = $player.global_position
+	$"/root/Global".occupied_cells = {}
 
 
 func _on_village_exit_area_shape_entered(_area_rid: RID, area: Area2D, _area_shape_index: int, _local_shape_index: int) -> void:
 	if start_area == null:
 		if area.is_in_group("player"):
-			var start_area_load = load("res://startarea.tscn").instantiate()
-			village.queue_free()
-			$"/root/Global".in_combat = false
-			get_tree().current_scene.add_child(start_area_load)
-			start_area_load.global_position.x = -148
-			start_area_load.global_position.y = 23
-			$player.last_respawn = $player.global_position
+			call_deferred("start_load")
 
 
+func start_load() -> void:
+	var start_area_load = load("res://startarea.tscn").instantiate()
+	if village != null:
+		village.clear()
+		village.queue_free()
+	if cave != null:
+		cave.clear()
+		cave.queue_free()
+	$"/root/Global".in_combat = false
+	get_tree().current_scene.add_child(start_area_load)
+	start_area_load.global_position.x = -148
+	start_area_load.global_position.y = 23
+	$player.last_respawn = $player.global_position
+	$"/root/Global".occupied_cells = {}
 
 func _on_cave_entrance_area_shape_entered(_area_rid: RID, area: Area2D, _area_shape_index: int, _local_shape_index: int) -> void:
 	if cave == null:
 		if area.is_in_group("player"):
-			var cave_load = load("res://cave.tscn").instantiate()
-			start_area.queue_free()
-			$"/root/Global".in_combat = false
-			get_tree().current_scene.add_child(cave_load)
-			$player.last_respawn = $player.global_position
-			cave_load.global_position.x = $player.global_position.x - 148
-			cave_load.global_position.y = $player.global_position.y + 23
+			call_deferred("cave_load")
+	if start_area == null:
+		if area.is_in_group("player"):
+			call_deferred("start_load")
 
+
+func cave_load():
+	var cave_load = load("res://cave.tscn").instantiate()
+	start_area.clear()
+	start_area.queue_free()
+	$"/root/Global".in_combat = false
+	$"/root/Global".occupied_cells = {}
+	get_tree().current_scene.add_child(cave_load)
+	$player.last_respawn = $player.global_position
+	cave_load.global_position.x = $player.global_position.x - 148
+	cave_load.global_position.y = $player.global_position.y + 23
 
 func _on_the_farmer_area_entered(area: Area2D) -> void:
 	if area != null:

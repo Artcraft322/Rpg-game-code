@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://cqk7vr67p3kyl" path="res://resting_point.tscn" id="5_p76h5"]
 [ext_resource type="PackedScene" uid="uid://dk34unqrhqdbj" path="res://goblin.tscn" id="6_wfwai"]
 [ext_resource type="PackedScene" uid="uid://b3rkxbdymqmfi" path="res://bowgoblin.tscn" id="7_t64po"]
+[ext_resource type="Texture2D" uid="uid://wie87amsg5kp" path="res://cave.png" id="8_26v2k"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_fc0e3"]
 texture = ExtResource("1_jx114")
@@ -65,5 +66,10 @@ scale = Vector2(0.2, 0.2)
 [node name="Bow gobliin" parent="." unique_id=60306582 instance=ExtResource("7_t64po")]
 position = Vector2(-293.16666, -169.66667)
 scale = Vector2(0.2, 0.2)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=921794015]
+position = Vector2(-865.6667, -184.5)
+scale = Vector2(2, 2)
+texture = ExtResource("8_26v2k")
 
 [connection signal="finished" from="music" to="." method="_on_music_finished"]

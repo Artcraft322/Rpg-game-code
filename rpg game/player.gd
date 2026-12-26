@@ -32,6 +32,9 @@ var inventory_open = false
 var defeated_King = false
 var spell_name: String
 var weapon_name: String
+var damage_spell_taken = false
+var has_chickens = false
+var chicken_quest = false
 
 #TODO finish the xp system
 #TODO make the defeated enemies system
@@ -54,11 +57,11 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	cell_center()
-	#mouvement variables
 	var move_right = Input.is_action_just_pressed("Move_right") 
 	var move_left = Input.is_action_just_pressed("Move_left")
 	var move_up = Input.is_action_just_pressed("Move_up")
 	var move_down = Input.is_action_just_pressed("Move_down")
+	
 	var inventory = Input.is_action_just_pressed("open_inventory")
 	if equiped_spell != null:
 		equiped_spell.global_position = $spellslot.global_position
@@ -70,6 +73,9 @@ func _process(_delta: float) -> void:
 		$inventory_menu/inventory.hide()
 		$inventory_menu/Quests.hide()
 		inventory_open = true
+		$inventory_menu/inventory/Equipement.text = "Equipement:"
+		$inventory_menu/inventory/Abilities.text = "Abilities:"
+		$inventory_menu/Quests/Quests.text = ""
 		if equiped_weapon != null:
 			$inventory_menu/inventory/Equipement.text += """
 			""" + weapon_name
@@ -85,6 +91,13 @@ func _process(_delta: float) -> void:
 		if flurry_unlocked:
 			$inventory_menu/inventory/Abilities.text += """
 			""" + "flurry of blows"
+		
+		if has_chickens:
+			$inventory_menu/inventory/Equipement.text += """
+			Some chickens!!!"""
+		if chicken_quest == true:
+			$inventory_menu/Quests/Quests.text = """
+			Get the farmer's chickens"""
 		
 		get_tree().paused = true
 	
@@ -118,6 +131,26 @@ func _process(_delta: float) -> void:
 			$levelupScreen/Label4.hide()
 			$levelupScreen/Button2.text = "continue"
 			attack_damage += 1
+		elif sneak_unlocked:
+			$levelupScreen/Label.text += """
+			Hit bonus increased by 2"""
+			$levelupScreen/Button.hide()
+			$levelupScreen/Button3.hide()
+			$levelupScreen/Label2.hide()
+			$levelupScreen/Label3.hide()
+			$levelupScreen/Label4.hide()
+			$levelupScreen/Button2.text = "continue"
+			attack_bonus += 2
+		elif flurry_unlocked:
+			$levelupScreen/Label.text += """
+			 Gained an extra attack"""
+			$levelupScreen/Button.hide()
+			$levelupScreen/Button3.hide()
+			$levelupScreen/Label2.hide()
+			$levelupScreen/Label3.hide()
+			$levelupScreen/Label4.hide()
+			$levelupScreen/Button2.text = "continue"
+
 		get_tree().paused = true
 	
 
@@ -262,9 +295,11 @@ func on_turn():
 					attackfunc()
 					if flurry_unlocked == false:
 						action = true
-				if flurry_unlocked && attacks == 1:
+				elif flurry_unlocked && attacks == 1:
 					attackfunc()
-					action = true
+				elif flurry_unlocked && attacks == 2 && level == 2:
+					attackfunc()
+				action = true
 			else:
 				$"/root/Global".assigned_text = "no one in range"
 		elif dodge:
@@ -385,3 +420,14 @@ func _on_button_3_pressed() -> void:
 		attack_damage -= 1
 		get_tree().paused = false
 		$levelupScreen.hide()
+
+
+func _on_continue_pressed() -> void:
+	get_tree().paused = false
+	$inventory_menu.hide()
+	inventory_open = false
+
+
+func _on_quests_pressed() -> void:
+	$inventory_menu/inventory.hide()
+	$inventory_menu/Quests.show()

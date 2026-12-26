@@ -47,15 +47,17 @@ func _process(_delta: float) -> void:
 				
 	
 	$hp_display.text = str(health) + "hp"
-	
-	if player.defeated_King == true:
-		gave_xp = true
-		health = 0 
-	
+	if player != null:
+		if player.defeated_King == true:
+			gave_xp = true
+			health = 0 
+		
 	if health <= 0 && gave_xp == false:
-		$"/root/Global".assigned_text = "The goblin king has been defeated!!!"
+		$"/root/Global".assigned_text = """The goblin king has been defeated
+		 and you got some chickens!!!"""
 		player.xp += xp_value
 		gave_xp = true
+		player.has_chickens = true
 		player.defeated_King = true
 	
 

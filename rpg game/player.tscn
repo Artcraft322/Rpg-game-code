@@ -88,6 +88,7 @@ scale = Vector2(150, 150)
 texture = SubResource("CanvasTexture_ky6y1")
 
 [node name="levelupScreen" type="Node2D" parent="." unique_id=677167317]
+visible = false
 z_index = 32
 
 [node name="Sprite2D" type="Sprite2D" parent="levelupScreen" unique_id=2007272217]
@@ -104,7 +105,7 @@ offset_top = -474.0
 offset_right = 169.0
 offset_bottom = -381.0
 theme_override_font_sizes/font_size = 32
-text = "Leveled up
+text = "Leveled up!
 increased max health"
 horizontal_alignment = 1
 
@@ -181,7 +182,6 @@ process_mode = 3
 stream = ExtResource("3_i3pqv")
 
 [node name="inventory_menu" type="Node2D" parent="." unique_id=1457937183]
-visible = false
 
 [node name="backround" type="Sprite2D" parent="inventory_menu" unique_id=241437922]
 modulate = Color(0, 0.24313726, 0.23921569, 0.7882353)
@@ -209,6 +209,17 @@ offset_right = 349.0
 offset_bottom = -425.0
 theme_override_font_sizes/font_size = 32
 text = "QUESTS"
+
+[node name="Continue" type="Button" parent="inventory_menu" unique_id=32286740]
+process_mode = 2
+z_index = 37
+offset_left = -87.0
+offset_top = -550.0
+offset_right = 100.0
+offset_bottom = -461.0
+theme_override_font_sizes/font_size = 32
+text = "Continue
+"
 
 [node name="inventory" type="Node2D" parent="inventory_menu" unique_id=195113261]
 visible = false
@@ -240,6 +251,20 @@ text = "Abilities:"
 
 [node name="Quests" type="Node2D" parent="inventory_menu" unique_id=1177070240]
 
+[node name="Quests" type="Label" parent="inventory_menu/Quests" unique_id=1585182021]
+offset_left = -372.0
+offset_top = -399.0
+offset_right = -332.0
+offset_bottom = -376.0
+theme_override_font_sizes/font_size = 32
+
+[node name="Sprite2D" type="Sprite2D" parent="inventory_menu/Quests" unique_id=599635802]
+modulate = Color(0, 0.12799358, 0.12449207, 1)
+z_index = 32
+position = Vector2(23.999954, 60)
+scale = Vector2(954, 986)
+texture = SubResource("CanvasTexture_ux8yg")
+
 [connection signal="area_shape_entered" from="attack" to="." method="_on_attack_area_shape_entered"]
 [connection signal="area_shape_exited" from="attack" to="." method="_on_attack_area_shape_exited"]
 [connection signal="pressed" from="Deathscreen/Retry" to="." method="_on_retry_pressed"]
@@ -247,3 +272,5 @@ text = "Abilities:"
 [connection signal="pressed" from="levelupScreen/Button2" to="." method="_on_button_2_pressed"]
 [connection signal="pressed" from="levelupScreen/Button3" to="." method="_on_button_3_pressed"]
 [connection signal="pressed" from="inventory_menu/Inventory" to="." method="_on_inventory_pressed"]
+[connection signal="pressed" from="inventory_menu/quests" to="." method="_on_quests_pressed"]
+[connection signal="pressed" from="inventory_menu/Continue" to="." method="_on_continue_pressed"]
