@@ -96,6 +96,7 @@ func _process(_delta: float) -> void:
 			$inventory_menu/inventory/Equipement.text += """
 			Some chickens!!!"""
 		if chicken_quest == true:
+			print("quest")
 			$inventory_menu/Quests/Quests.text = """
 			Get the farmer's chickens"""
 		
@@ -297,9 +298,12 @@ func on_turn():
 						action = true
 				elif flurry_unlocked && attacks == 1:
 					attackfunc()
-				elif flurry_unlocked && attacks == 2 && level == 2:
+					if level == 1:
+						action = true
+				elif flurry_unlocked && attacks == 2:
 					attackfunc()
-				action = true
+					if level == 2:
+						action = true
 			else:
 				$"/root/Global".assigned_text = "no one in range"
 		elif dodge:

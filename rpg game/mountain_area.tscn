@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://cec570xe7b3m2"]
+
+[node name="Mountain_area" type="TileMapLayer" unique_id=1120326357 groups=["mountain_area"]]
+
+[node name="solid_blocks" type="TileMapLayer" parent="." unique_id=1960857360]

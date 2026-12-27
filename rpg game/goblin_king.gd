@@ -144,6 +144,7 @@ func summon_goblin(posx, posy):
 	load_goblin.global_position.x =  global_position.x + posx * 95
 	load_goblin.global_position.y = global_position.y + posy * 95
 	
+	load_goblin.health = 5
 
 
 func _on_area_2d_area_entered(area: Area2D) -> void:

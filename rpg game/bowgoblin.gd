@@ -4,8 +4,8 @@ var player_inrange = false
 @export var initiative_bonus = 1
 @export var attack_bonus = 1
 @export var attack_power = 3
-@export var health = 8
-@export var max_health = 8
+@export var health = 6
+@export var max_health = 6
 @export var armor = 12
 @export var xp_value = 5
 var tilemap = null
@@ -16,6 +16,7 @@ var triggered = false
 var enemy = self
 var spawn
 var gave_xp = false
+var retreat = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -78,6 +79,13 @@ func on_turn():
 							moved += 1
 					else:
 						pass
+				elif retreat == true:
+					var next_tile = current_path[size]
+					var targetpos = tilemap.to_global(tilemap.map_to_local(next_tile))
+					global_position = targetpos
+					await get_tree().create_timer(0.5).timeout #makes the goblin wait half a second before moving
+					moved += 1
+					retreat = false
 				else:
 					pass
 		$"/root/Global".occupied_cells[current_cell] = true
@@ -148,3 +156,12 @@ func _on_attackrange_area_shape_exited(_area_rid: RID, area: Area2D, _area_shape
 	if area != null:
 		if area.is_in_group("player"):
 			player_inrange = false
+
+
+func _on_retreat_range_area_entered(area: Area2D) -> void:
+	if area.is_in_group("player"):
+		retreat = true
+
+func _on_retreat_range_area_exited(area: Area2D) -> void:
+	if area.is_in_group("player"):
+		retreat = false

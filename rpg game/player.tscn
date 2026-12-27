@@ -252,11 +252,13 @@ text = "Abilities:"
 [node name="Quests" type="Node2D" parent="inventory_menu" unique_id=1177070240]
 
 [node name="Quests" type="Label" parent="inventory_menu/Quests" unique_id=1585182021]
+z_index = 34
 offset_left = -372.0
 offset_top = -399.0
 offset_right = -332.0
 offset_bottom = -376.0
 theme_override_font_sizes/font_size = 32
+text = "hi"
 
 [node name="Sprite2D" type="Sprite2D" parent="inventory_menu/Quests" unique_id=599635802]
 modulate = Color(0, 0.12799358, 0.12449207, 1)

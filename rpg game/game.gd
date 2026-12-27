@@ -97,7 +97,7 @@ func _process(_delta: float) -> void:
 			enemie.triggered = false
 			enemie.has_action = false
 			enemie.initiative = 0
-		
+		$"/root/Global".occupied_cells = {}
 		$"/root/Global".reset = false
 		$"/root/Global".in_combat = false
 		$"/root/Global".assigned_text = ""

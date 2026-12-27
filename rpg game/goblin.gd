@@ -67,9 +67,7 @@ func on_turn():
 			for size in range(1, current_path.size()):
 				if moved < 6:
 					var next_tile = current_path[size]
-					if $"/root/Global".occupied_cells.has(next_tile):
-						pass
-					else:
+					if $"/root/Global".occupied_cells.has(next_tile) == false:
 						var targetpos = tilemap.to_global(tilemap.map_to_local(next_tile))
 						global_position = targetpos  
 						await get_tree().create_timer(0.5).timeout #makes the goblin wait half a second before moving
