@@ -12,8 +12,8 @@ var move_speed = 6
 var moved = 0
 var attacks = 0
 var action = false
-var is_enemy_in_attack = false
-var enemy_in_attack = null
+var enemies_in_attack_number = 0
+var enemies_in_attack = []
 var tilemap = null
 var last_respawn: Vector2 
 var equiped_spell: Node2D = null
@@ -144,13 +144,14 @@ func _process(_delta: float) -> void:
 			attack_bonus += 2
 		elif flurry_unlocked:
 			$levelupScreen/Label.text += """
-			 Gained an extra attack"""
+			 Armor increased by two"""
 			$levelupScreen/Button.hide()
 			$levelupScreen/Button3.hide()
 			$levelupScreen/Label2.hide()
 			$levelupScreen/Label3.hide()
 			$levelupScreen/Label4.hide()
 			$levelupScreen/Button2.text = "continue"
+			Base_armor += 2
 
 		get_tree().paused = true
 	
@@ -260,6 +261,8 @@ func _process(_delta: float) -> void:
 		$Deathscreen.show()
 		get_tree().paused = true
 	
+	
+	#TODO fix this
 	if equiped_weapon != null:
 		attack_bonus = equiped_weapon.attack_bonus
 		attack_damage = equiped_weapon.attack_damage
@@ -291,7 +294,7 @@ func on_turn():
 			action = true
 			$"/root/Global".assigned_text = "mouvement speed now 12 for this turn"
 		elif attack:
-			if is_enemy_in_attack == true:
+			if enemies_in_attack_number != 0:
 				if attacks == 0:
 					attackfunc()
 					if flurry_unlocked == false:
@@ -328,31 +331,31 @@ func attackfunc():
 	attacks += 1
 	
 	
-	if attack_power >= enemy_in_attack.armor:
+	if attack_power >= enemies_in_attack.front().armor:
 		if attack_power-attack_bonus == 20:
 			attack_damage *= 2
 			if sneak_active:
 				attack_damage *= 2
-				enemy_in_attack.health -= attack_damage
+				enemies_in_attack.front().health -= attack_damage
 				attack_damage /= 2
 				sneak_active = false
 				$"/root/Global".assigned_text = "Critical hit!!!" + """ 
 				sneak attack!!! """
 			else:
-				enemy_in_attack.health -= attack_damage
+				enemies_in_attack.front().health -= attack_damage
 				$"/root/Global".assigned_text = "Critical hit!!!"
 			attack_damage /= 2
 			
 		else:
 			if sneak_active:
 				attack_damage *= 2
-				enemy_in_attack.health -= attack_damage
+				enemies_in_attack.front().health -= attack_damage
 				attack_damage /= 2
 				sneak_active = false
 				$"/root/Global".assigned_text = "hit for " + str(attack_power) + """ 
 				sneak attack!!! """
 			else:
-				enemy_in_attack.health -= attack_damage
+				enemies_in_attack.front().health -= attack_damage
 				$"/root/Global".assigned_text = "hit for " + str(attack_power)
 				
 	else:
@@ -364,13 +367,14 @@ func attackfunc():
 
 func _on_attack_area_shape_entered(_area_rid: RID, area: Area2D, _area_shape_index: int, _local_shape_index: int) -> void:
 	if area.is_in_group("enemy"):
-		is_enemy_in_attack = true
-		enemy_in_attack = area
+		enemies_in_attack_number += 1
+		enemies_in_attack.append(area)
 
 func _on_attack_area_shape_exited(_area_rid: RID, area: Area2D, _area_shape_index: int, _local_shape_index: int) -> void:
 	if area != null:
 		if area.is_in_group("enemy"):
-			is_enemy_in_attack = false
+			enemies_in_attack_number -= 1
+			enemies_in_attack.erase(area)
 
 func cell_center():
 	if tilemap!= null:

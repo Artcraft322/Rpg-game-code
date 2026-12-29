@@ -15,10 +15,12 @@ var current_cell = null
 var triggered = false
 var enemy = self
 var spawn
+var minion = false
 var gave_xp = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	
 	randomize()
 	if not is_inside_tree():
 		await  tree_entered
@@ -34,6 +36,9 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
+	
+	if $"/root/Global".reset == true && minion == true:
+		queue_free()
 	
 	tilemap = get_tree().get_first_node_in_group("path")
 	if tilemap != null:
@@ -76,8 +81,6 @@ func on_turn():
 					pass
 		$"/root/Global".occupied_cells[current_cell] = true
 		attack()
-		
-		$"/root/Global".enemy_turn = false
 		$"/root/Global".enemies_done += 1
 		has_action = false
 	
@@ -86,8 +89,6 @@ func on_turn():
 		$"/root/Global".assigned_text = "goblin dodges increasing its armor"
 		
 		$"/root/Global".enemies_done += 1
-		$"/root/Global".enemy_turn = false
-		$"/root/Global".player_turn = true
 		has_action = false
 	
 	

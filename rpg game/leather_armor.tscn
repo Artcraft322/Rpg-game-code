@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://byoccjaex2hbq"]
+
+[node name="leather_armor" type="Area2D" unique_id=63888868]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1556699108]
+
+[node name="pickup_range" type="CollisionShape2D" parent="." unique_id=1464920272]

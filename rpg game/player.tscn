@@ -88,7 +88,6 @@ scale = Vector2(150, 150)
 texture = SubResource("CanvasTexture_ky6y1")
 
 [node name="levelupScreen" type="Node2D" parent="." unique_id=677167317]
-visible = false
 z_index = 32
 
 [node name="Sprite2D" type="Sprite2D" parent="levelupScreen" unique_id=2007272217]
@@ -258,7 +257,6 @@ offset_top = -399.0
 offset_right = -332.0
 offset_bottom = -376.0
 theme_override_font_sizes/font_size = 32
-text = "hi"
 
 [node name="Sprite2D" type="Sprite2D" parent="inventory_menu/Quests" unique_id=599635802]
 modulate = Color(0, 0.12799358, 0.12449207, 1)

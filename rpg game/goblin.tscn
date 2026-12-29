@@ -43,7 +43,7 @@ offset_top = -78.0
 offset_right = 40.0
 offset_bottom = -20.0
 theme_override_font_sizes/font_size = 24
-text = "13 hp"
+text = "8 hp"
 
 [connection signal="area_shape_entered" from="CollisionShape2D/Area2D" to="." method="_on_area_2d_area_shape_entered"]
 [connection signal="area_shape_entered" from="attackrange" to="." method="_on_attackrange_area_shape_entered"]

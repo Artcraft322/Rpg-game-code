@@ -96,7 +96,6 @@ func on_turn():
 		$"/root/Global".assigned_text = "The goblin king attacks twice"
 		attack()
 		
-		$"/root/Global".enemy_turn = false
 		$"/root/Global".enemies_done += 1
 		has_action = false
 	
@@ -105,7 +104,6 @@ func on_turn():
 		$"/root/Global".assigned_text = "The goblin king dodges increasing its armor"
 		
 		$"/root/Global".enemy_turn = false
-		$"/root/Global".player_turn = true
 		$"/root/Global".enemies_done += 1
 		has_action = false
 	
@@ -137,7 +135,7 @@ func attack():
 
 
 func summon_goblin(posx, posy):
-	var load_goblin = load("res://goblin.tscn").instantiate()
+	var load_goblin = load("res://goblin.tscn").instantiate() 
 	
 	get_tree().current_scene.add_child(load_goblin)
 	
@@ -145,6 +143,8 @@ func summon_goblin(posx, posy):
 	load_goblin.global_position.y = global_position.y + posy * 95
 	
 	load_goblin.health = 5
+	load_goblin.minion = true
+	load_goblin.xp_value = 0
 
 
 func _on_area_2d_area_entered(area: Area2D) -> void:

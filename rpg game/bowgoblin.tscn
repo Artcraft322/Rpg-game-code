@@ -48,7 +48,7 @@ offset_top = -78.0
 offset_right = 40.0
 offset_bottom = -20.0
 theme_override_font_sizes/font_size = 24
-text = "8 hp"
+text = "6 hp"
 
 [node name="retreat_range" type="Area2D" parent="." unique_id=534398296]
 

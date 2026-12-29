@@ -80,18 +80,21 @@ func on_turn():
 					else:
 						pass
 				elif retreat == true:
+					#TODO make this better
 					var next_tile = current_path[size]
 					var targetpos = tilemap.to_global(tilemap.map_to_local(next_tile))
-					global_position = targetpos
+					var UpOrleft = randi_range(1,2)
+					if UpOrleft == 1:
+						global_position.x = targetpos.x - 190
+					elif  UpOrleft == 2:
+						global_position.y = targetpos.y - 190
 					await get_tree().create_timer(0.5).timeout #makes the goblin wait half a second before moving
 					moved += 1
-					retreat = false
 				else:
 					pass
 		$"/root/Global".occupied_cells[current_cell] = true
 		attack()
 		
-		$"/root/Global".enemy_turn = false
 		$"/root/Global".enemies_done += 1
 		has_action = false
 	
@@ -102,7 +105,6 @@ func on_turn():
 		$"/root/Global".enemy_turn = false
 		
 		$"/root/Global".enemies_done += 1
-		$"/root/Global".player_turn = true
 		has_action = false
 	
 
