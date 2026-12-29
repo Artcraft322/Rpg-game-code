@@ -7,9 +7,9 @@ var player_inrange = false
 @export var initiative_bonus = 1
 @export var attack_bonus = 1
 @export var attack_power = 2
-@export var health = 8
-@export var max_health = 8
-@export var armor = 12
+@export var health = 16
+@export var max_health = 16
+@export var armor = 14
 @export var xp_value = 10
 var has_action = false
 var current_cell = null
@@ -68,9 +68,12 @@ func _process(_delta: float) -> void:
 		gave_xp = true
 
 func on_turn():
-	$"/root/Global".assigned_text = " Goblin is thinking"
+	$"/root/Global".assigned_text = " Giant spider is thinking"
 	await get_tree().create_timer(1).timeout
 	armor = 12
+	
+	if player.immobilized == true:
+		player.immobilized = false
 	
 	var action = randi_range(1,3)
 	
@@ -99,19 +102,18 @@ func on_turn():
 		var current_path = tilemap.get_path_to_player( global_position ,player.global_position) 
 		var moved = 0
 		
-		
-		if current_path.size() > 1:
-			$"/root/Global".occupied_cells.erase(current_cell)
-			for size in range(1, current_path.size()):
-				if moved < 6:
-					var next_tile = current_path[size]
-					if $"/root/Global".occupied_cells.has(next_tile) == false:
-						var targetpos = tilemap.to_global(tilemap.map_to_local(next_tile))
-						global_position = targetpos  
-						await get_tree().create_timer(0.5).timeout #makes the goblin wait half a second before moving
-						moved += 1
-				else:
-					pass
+		if !spit_range:
+			if current_path.size() > 1:
+				$"/root/Global".occupied_cells.erase(current_cell)
+				for size in range(1, current_path.size()):
+					if moved < 6:
+						var next_tile = current_path[size]
+						if $"/root/Global".occupied_cells.has(next_tile) == false:
+							var targetpos = tilemap.to_global(tilemap.map_to_local(next_tile))
+							global_position = targetpos  
+							await get_tree().create_timer(0.5).timeout #makes the goblin wait half a second before moving
+							moved += 1
+	
 		$"/root/Global".occupied_cells[current_cell] = true
 		spit()
 		$"/root/Global".enemies_done += 1
@@ -119,8 +121,8 @@ func on_turn():
 	
 	
 	elif action == 3: #dodge action
-		armor = 15
-		$"/root/Global".assigned_text = "goblin dodges increasing its armor"
+		armor = 18
+		$"/root/Global".assigned_text = "Giant spider dodges increasing its armor"
 		
 		$"/root/Global".enemies_done += 1
 		has_action = false
@@ -133,44 +135,50 @@ func attack():
 			if player.rage_unlocked:
 				if player.rage:
 					player.health -= attack_power / 2
-					$"/root/Global".assigned_text = """ you got hit by the goblin's dagger
+					$"/root/Global".assigned_text = """ you got bitten by the giant spider
 					damage reduced by rage"""
 					player.rage = false
 				else:
 					player.health -= attack_power
-					$"/root/Global".assigned_text = """ you got hit by the goblin's dagger
+					$"/root/Global".assigned_text = """ you got bitten by the giant spider
 					rage activated"""
 					player.rage = true
 			else:
 				player.health -= attack_power
-				$"/root/Global".assigned_text = " you got hit by the goblin's dagger "
+				$"/root/Global".assigned_text = "you got bitten by the giant spider"
 		else:
-			$"/root/Global".assigned_text = "goblin missed"
+			$"/root/Global".assigned_text = "Giant spider missed"
 	else:
-		$"/root/Global".assigned_text = "You are out of the goblin's range"
+		$"/root/Global".assigned_text = "You are out of the giant spider's range"
 
 func spit():
-	if player_inrange:
+	if spit_range:
 		var attack_dice = randi_range(1,20) + attack_bonus
 		if attack_dice >= player.armor:
 			if player.rage_unlocked:
 				if player.rage:
 					player.health -= attack_power / 2
-					$"/root/Global".assigned_text = """ you got hit by the goblin's bow
+					$"/root/Global".assigned_text = """ you got entangled by the web
+					immobilized for 1 turn
 					damage reduced by rage"""
 					player.rage = false
+					player.immobilized = true
 				else:
 					player.health -= attack_power
-					$"/root/Global".assigned_text = """ you got hit by the goblin's bow
+					$"/root/Global".assigned_text = """ you got entangled by the web
+					immobilized for 1 turn
 					rage activated"""
 					player.rage = true
+					player.immobilized = true
 			else:
 				player.health -= attack_power
-				$"/root/Global".assigned_text = " you got hit by the goblin's bow "
+				$"/root/Global".assigned_text = """ you got entangled by the web
+				immobilized for 1 turn """
+				player.immobilized = true
 		else:
-			$"/root/Global".assigned_text = "goblin missed"
+			$"/root/Global".assigned_text = "Giant spider missed"
 	else:
-		$"/root/Global".assigned_text = "You are out of the goblin's range"
+		$"/root/Global".assigned_text = "You are out of the giant spider's range"
 
 
 
@@ -197,4 +205,5 @@ func _on_attack_range_area_exited(area: Area2D) -> void:
 			player_inrange = false
 
 func _on_area_2d_area_exited(area: Area2D) -> void:
-	pass # Replace with function body.
+	if area.is_in_group("player"):
+		spit_range = false

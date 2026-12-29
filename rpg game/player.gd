@@ -21,8 +21,9 @@ var equiped_weapon: Node = null
 var current_cell = null
 var Base_armor = 12
 var defeated_enemies = []
-var xp = 0
+var xp = 100
 var level = 0 
+var immobilized = false
 var rage_unlocked = false
 var rage = false
 var sneak_unlocked = false
@@ -108,6 +109,10 @@ func _process(_delta: float) -> void:
 			get_tree().paused = false
 			inventory_open = false
 			$inventory_menu.hide()
+	
+	if immobilized == true:
+		moved = move_speed
+	
 	
 	if level == 0 && xp >= 20 && $"/root/Global".in_combat == false:
 		max_health += 5
@@ -262,10 +267,6 @@ func _process(_delta: float) -> void:
 		get_tree().paused = true
 	
 	
-	#TODO fix this
-	if equiped_weapon != null:
-		attack_bonus = equiped_weapon.attack_bonus
-		attack_damage = equiped_weapon.attack_damage
 
 
 
