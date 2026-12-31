@@ -6,6 +6,7 @@
 [ext_resource type="AudioStream" uid="uid://b0im636gp05c5" path="res://dndvillage.mp3" id="3_4d2uu"]
 [ext_resource type="Texture2D" uid="uid://cy7781lyuf4pg" path="res://house.png" id="4_hhmux"]
 [ext_resource type="PackedScene" uid="uid://cqk7vr67p3kyl" path="res://resting_point.tscn" id="6_qxyya"]
+[ext_resource type="PackedScene" uid="uid://8t4m0dxt5x80" path="res://shop.tscn" id="7_qxyya"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hhmux"]
 texture = ExtResource("1_imtuy")
@@ -65,7 +66,11 @@ position = Vector2(47.666668, -207.83333)
 [node name="mountain_entrance" type="Area2D" parent="." unique_id=138251702]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="mountain_entrance" unique_id=621630584]
-position = Vector2(541.5, -231.5)
+position = Vector2(536, -231.5)
 shape = SubResource("RectangleShape2D_ky6y1")
+
+[node name="Shop" parent="." unique_id=1644866875 instance=ExtResource("7_qxyya")]
+position = Vector2(240.5, -253.00002)
+scale = Vector2(1, 1)
 
 [connection signal="area_entered" from="mountain_entrance" to="." method="_on_mountain_entrance_area_entered"]

@@ -21,7 +21,7 @@ var equiped_weapon: Node = null
 var current_cell = null
 var Base_armor = 12
 var defeated_enemies = []
-var xp = 100
+var xp = 0
 var level = 0 
 var immobilized = false
 var rage_unlocked = false
@@ -37,7 +37,6 @@ var damage_spell_taken = false
 var has_chickens = false
 var chicken_quest = false
 
-#TODO finish the xp system
 #TODO make the defeated enemies system
 
 # Called when the node enters the scene tree for the first time.

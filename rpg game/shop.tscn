@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://8t4m0dxt5x80"]
+
+[ext_resource type="Script" uid="uid://d3ikqc8lleara" path="res://shop.gd" id="1_e7rdd"]
+[ext_resource type="Texture2D" uid="uid://dcpqrnkq8t0ug" path="res://Sprite-0001.png" id="2_blqjs"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ky6y1"]
+size = Vector2(63, 61)
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_sjttf"]
+
+[node name="Shop" type="Area2D" unique_id=1644866875]
+scale = Vector2(3, 3)
+script = ExtResource("1_e7rdd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1672225154]
+position = Vector2(-0.5, 0.5)
+shape = SubResource("RectangleShape2D_ky6y1")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1207575093]
+texture_filter = 1
+texture = ExtResource("2_blqjs")
+
+[node name="open" type="Label" parent="." unique_id=1841015655]
+offset_left = -49.66667
+offset_top = 15.0
+offset_right = 49.33333
+offset_bottom = 38.0
+theme_override_font_sizes/font_size = 16
+text = "E: open shop"
+
+[node name="shop_menu" type="Node2D" parent="." unique_id=1171005132]
+visible = false
+z_index = 47
+
+[node name="Sprite2D" type="Sprite2D" parent="shop_menu" unique_id=2043757916]
+modulate = Color(0.46877694, 0.46877706, 0.46877682, 1)
+position = Vector2(-0.33332825, 0)
+scale = Vector2(201.33333, 208.66666)
+texture = SubResource("CanvasTexture_sjttf")
+
+[node name="Label" type="Label" parent="shop_menu" unique_id=743335729]
+offset_left = -21.333334
+offset_top = -93.0
+offset_right = 22.666666
+offset_bottom = -70.0
+text = "SHOP"
+
+[node name="option1" type="Button" parent="shop_menu" unique_id=2131053340]
+offset_left = 52.0
+offset_top = 66.0
+offset_right = 84.0
+offset_bottom = 91.0
+theme_override_font_sizes/font_size = 12
+text = "This"
+
+[node name="option2" type="Button" parent="shop_menu" unique_id=1177184172]
+offset_left = -16.0
+offset_top = 66.333336
+offset_right = 16.0
+offset_bottom = 91.333336
+theme_override_font_sizes/font_size = 12
+text = "This"
+
+[node name="option3" type="Button" parent="shop_menu" unique_id=318241104]
+offset_left = -88.66667
+offset_top = 68.0
+offset_right = -56.66667
+offset_bottom = 93.0
+theme_override_font_sizes/font_size = 12
+text = "This"
+
+[node name="place1" type="Node2D" parent="shop_menu" unique_id=433711704]
+position = Vector2(-74.666664, 29.333336)
+
+[node name="place2" type="Node2D" parent="shop_menu" unique_id=1442846175]
+position = Vector2(0, 31.333336)
+
+[node name="place3" type="Node2D" parent="shop_menu" unique_id=908266337]
+position = Vector2(68, 35)
+
+[node name="continue" type="Button" parent="shop_menu" unique_id=959067181]
+process_mode = 2
+offset_left = -40.333336
+offset_top = -72.0
+offset_right = 38.666664
+offset_bottom = -41.0
+text = "Continue"
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="area_exited" from="." to="." method="_on_area_exited"]
+[connection signal="pressed" from="shop_menu/continue" to="." method="_on_continue_pressed"]
