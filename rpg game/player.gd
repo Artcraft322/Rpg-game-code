@@ -34,6 +34,7 @@ var defeated_King = false
 var spell_name: String
 var weapon_name: String
 var damage_spell_taken = false
+var fireball_taken = false
 var has_chickens = false
 var chicken_quest = false
 var GP = 0
@@ -105,7 +106,7 @@ func _process(_delta: float) -> void:
 			Heal potions x""" + heal_potions
 		if GP > 0:
 			$inventory_menu/inventory/Equipement.text += """
-			""" + GP + " gold pieces"
+			""" + str(GP) + " gold pieces"
 		
 		get_tree().paused = true
 	

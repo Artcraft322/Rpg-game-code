@@ -30,7 +30,7 @@ theme_override_font_sizes/font_size = 16
 text = "E: open shop"
 
 [node name="shop_menu" type="Node2D" parent="." unique_id=1171005132]
-z_index = 47
+z_index = 27
 
 [node name="Sprite2D" type="Sprite2D" parent="shop_menu" unique_id=2043757916]
 modulate = Color(0.46877694, 0.46877706, 0.46877682, 1)
@@ -46,26 +46,26 @@ offset_bottom = -70.0
 text = "SHOP"
 
 [node name="health_potion" type="Button" parent="shop_menu" unique_id=2131053340]
-offset_left = 52.0
-offset_top = 66.0
-offset_right = 84.0
-offset_bottom = 91.0
+offset_left = 48.333332
+offset_top = 25.0
+offset_right = 80.33333
+offset_bottom = 50.0
 theme_override_font_sizes/font_size = 12
 text = "This"
 
 [node name="option2" type="Button" parent="shop_menu" unique_id=1177184172]
-offset_left = -16.0
-offset_top = 66.333336
-offset_right = 16.0
-offset_bottom = 91.333336
+offset_left = -16.333334
+offset_top = 24.666668
+offset_right = 15.666666
+offset_bottom = 49.666668
 theme_override_font_sizes/font_size = 12
 text = "This"
 
 [node name="option3" type="Button" parent="shop_menu" unique_id=318241104]
-offset_left = -88.66667
-offset_top = 68.0
-offset_right = -56.66667
-offset_bottom = 93.0
+offset_left = -91.33333
+offset_top = 23.666668
+offset_right = -59.33333
+offset_bottom = 48.666668
 theme_override_font_sizes/font_size = 12
 text = "This"
 
@@ -73,17 +73,18 @@ text = "This"
 position = Vector2(-74.666664, 29.333336)
 
 [node name="Item1" type="Label" parent="shop_menu/place1" unique_id=2036997900]
-offset_left = -46.666664
-offset_top = -62.0
-offset_right = 60.333336
-offset_bottom = -13.0
+offset_left = -50.666664
+offset_top = -65.66667
+offset_right = 56.333336
+offset_bottom = -16.666672
+theme_override_font_sizes/font_size = 8
 text = "Health potion
 30GP"
 horizontal_alignment = 1
 
 [node name="Sprite2D" type="Sprite2D" parent="shop_menu/place1" unique_id=1432161688]
 texture_filter = 1
-position = Vector2(1, 5.3333316)
+position = Vector2(0.33333328, -22.333336)
 scale = Vector2(2, 2)
 texture = ExtResource("3_blqjs")
 

@@ -43,3 +43,6 @@ func _on_health_potion_pressed() -> void:
 	if player.GP >= 30:
 		player.GP -= 30
 		player.heal_potions += 1
+		$"/root/Global".assigned_text = "Bought a health potion"
+	else:
+		$"/root/Global".assigned_text = "Not enough Gold"
