@@ -36,3 +36,10 @@ func _on_continue_pressed() -> void:
 	get_tree().paused = false
 	$shop_menu.hide()
 	$open.show()
+
+
+
+func _on_health_potion_pressed() -> void:
+	if player.GP >= 30:
+		player.GP -= 30
+		player.heal_potions += 1

@@ -59,6 +59,7 @@ func _process(_delta: float) -> void:
 		gave_xp = true
 		player.has_chickens = true
 		player.defeated_King = true
+		player.GP += 100
 	
 
 func on_turn():

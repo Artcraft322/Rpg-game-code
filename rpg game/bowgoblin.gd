@@ -8,6 +8,7 @@ var player_inrange = false
 @export var max_health = 6
 @export var armor = 12
 @export var xp_value = 5
+@export var GP_value = 3
 var tilemap = null
 var player = null
 var has_action = false
@@ -49,6 +50,7 @@ func _process(_delta: float) -> void:
 	if health <= 0 && gave_xp == false:
 		player.xp += xp_value
 		gave_xp = true
+		player.GP += GP_value
 
 func on_turn():
 	$"/root/Global".assigned_text = " Goblin is thinking"

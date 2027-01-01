@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d3ikqc8lleara" path="res://shop.gd" id="1_e7rdd"]
 [ext_resource type="Texture2D" uid="uid://dcpqrnkq8t0ug" path="res://Sprite-0001.png" id="2_blqjs"]
+[ext_resource type="Texture2D" uid="uid://w16b777q8j08" path="res://healthpotion.png" id="3_blqjs"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ky6y1"]
 size = Vector2(63, 61)
@@ -29,7 +30,6 @@ theme_override_font_sizes/font_size = 16
 text = "E: open shop"
 
 [node name="shop_menu" type="Node2D" parent="." unique_id=1171005132]
-visible = false
 z_index = 47
 
 [node name="Sprite2D" type="Sprite2D" parent="shop_menu" unique_id=2043757916]
@@ -45,7 +45,7 @@ offset_right = 22.666666
 offset_bottom = -70.0
 text = "SHOP"
 
-[node name="option1" type="Button" parent="shop_menu" unique_id=2131053340]
+[node name="health_potion" type="Button" parent="shop_menu" unique_id=2131053340]
 offset_left = 52.0
 offset_top = 66.0
 offset_right = 84.0
@@ -72,6 +72,21 @@ text = "This"
 [node name="place1" type="Node2D" parent="shop_menu" unique_id=433711704]
 position = Vector2(-74.666664, 29.333336)
 
+[node name="Item1" type="Label" parent="shop_menu/place1" unique_id=2036997900]
+offset_left = -46.666664
+offset_top = -62.0
+offset_right = 60.333336
+offset_bottom = -13.0
+text = "Health potion
+30GP"
+horizontal_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="shop_menu/place1" unique_id=1432161688]
+texture_filter = 1
+position = Vector2(1, 5.3333316)
+scale = Vector2(2, 2)
+texture = ExtResource("3_blqjs")
+
 [node name="place2" type="Node2D" parent="shop_menu" unique_id=1442846175]
 position = Vector2(0, 31.333336)
 
@@ -88,4 +103,5 @@ text = "Continue"
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="area_exited" from="." to="." method="_on_area_exited"]
+[connection signal="pressed" from="shop_menu/health_potion" to="." method="_on_health_potion_pressed"]
 [connection signal="pressed" from="shop_menu/continue" to="." method="_on_continue_pressed"]

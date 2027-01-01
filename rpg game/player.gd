@@ -36,6 +36,8 @@ var weapon_name: String
 var damage_spell_taken = false
 var has_chickens = false
 var chicken_quest = false
+var GP = 0
+var heal_potions = 0
 
 #TODO make the defeated enemies system
 
@@ -61,8 +63,8 @@ func _process(_delta: float) -> void:
 	var move_left = Input.is_action_just_pressed("Move_left")
 	var move_up = Input.is_action_just_pressed("Move_up")
 	var move_down = Input.is_action_just_pressed("Move_down")
-	
 	var inventory = Input.is_action_just_pressed("open_inventory")
+	
 	if equiped_spell != null:
 		equiped_spell.global_position = $spellslot.global_position
 	if equiped_weapon != null:
@@ -96,9 +98,14 @@ func _process(_delta: float) -> void:
 			$inventory_menu/inventory/Equipement.text += """
 			Some chickens!!!"""
 		if chicken_quest == true:
-			print("quest")
 			$inventory_menu/Quests/Quests.text = """
 			Get the farmer's chickens"""
+		if heal_potions > 0:
+			$inventory_menu/inventory/Equipement.text += """
+			Heal potions x""" + heal_potions
+		if GP > 0:
+			$inventory_menu/inventory/Equipement.text += """
+			""" + GP + " gold pieces"
 		
 		get_tree().paused = true
 	
@@ -276,7 +283,16 @@ func on_turn():
 	var dodge = Input.is_action_just_pressed("dodge")
 	var use_spell = Input.is_action_just_pressed("spell")
 	var end = Input.is_action_just_pressed("end_turn")
+	var heal = Input.is_action_just_pressed("heal")
+	
 	if action == false:
+		
+		if heal && heal_potions > 0:
+			health += 3
+			heal_potions -= 1
+			if health > max_health:
+				health = max_health
+			
 		
 		if use_spell && equiped_spell != null:
 			if equiped_spell.total_uses > equiped_spell.used:

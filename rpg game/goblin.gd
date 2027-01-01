@@ -8,6 +8,7 @@ var player_inrange = false
 @export var max_health = 8
 @export var armor = 12
 @export var xp_value = 5
+@export var GP_value = 3
 var tilemap = null
 var player = null
 var has_action = false
@@ -54,6 +55,7 @@ func _process(_delta: float) -> void:
 	
 	if health <= 0 && gave_xp == false:
 		player.xp += xp_value
+		player.GP += GP_value
 		gave_xp = true
 
 func on_turn():

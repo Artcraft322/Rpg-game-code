@@ -11,6 +11,7 @@ var player_inrange = false
 @export var max_health = 16
 @export var armor = 14
 @export var xp_value = 10
+@export var GP_value = 5
 var has_action = false
 var current_cell = null
 var triggered = false
@@ -66,6 +67,7 @@ func _process(_delta: float) -> void:
 	if health <= 0 && gave_xp == false:
 		player.xp += xp_value
 		gave_xp = true
+		player.GP += GP_value
 
 func on_turn():
 	$"/root/Global".assigned_text = " Giant spider is thinking"

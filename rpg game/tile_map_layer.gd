@@ -77,7 +77,7 @@ func village_load():
 	
 	
 	
-	village_load.global_position.x = (player.global_position.x - 148) - 2937
+	village_load.global_position.x = (player.global_position.x - 148) - 2757
 	village_load.global_position.y = (player.global_position.y + 23) + 1386
 	player.last_respawn = player.global_position
 	$"/root/Global".occupied_cells = {}
