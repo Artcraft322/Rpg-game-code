@@ -4,9 +4,9 @@ var tilemap = null
 var player = null
 var initiative = 0
 var player_inrange = false
-@export var initiative_bonus = 1
-@export var attack_bonus = 1
-@export var attack_power = 2
+@export var initiative_bonus = 3
+@export var attack_bonus = 3
+@export var attack_power = 3
 @export var health = 16
 @export var max_health = 16
 @export var armor = 14
@@ -20,6 +20,7 @@ var spawn
 var minion = false
 var gave_xp = false
 var spit_range = false
+var previous_cell = null
 
 
 
@@ -54,7 +55,6 @@ func _process(_delta: float) -> void:
 	
 	tilemap = get_tree().get_first_node_in_group("path")
 	if tilemap != null:
-		current_cell = tilemap.local_to_map(tilemap.to_local(global_position))
 		if $"/root/Global".in_combat && triggered: 
 			await get_tree().process_frame
 			if $"/root/Global".enemy_turn == true && has_action == false: #determines if its his turn
@@ -80,7 +80,8 @@ func on_turn():
 	var action = randi_range(1,3)
 	
 	if action == 1: #attack action
-		var current_path = tilemap.get_path_to_player( global_position ,player.global_position) 
+		var current_path = tilemap.get_path_to_player( global_position ,player.global_position)
+		current_cell = tilemap.local_to_map(tilemap.to_local(global_position))
 		var moved = 0
 		
 		if current_path.size() > 1:
@@ -89,19 +90,24 @@ func on_turn():
 				if moved < 6:
 					var next_tile = current_path[size]
 					if $"/root/Global".occupied_cells.has(next_tile) == false:
+						previous_cell = tilemap.local_to_map(tilemap.to_local(global_position))
 						var targetpos = tilemap.to_global(tilemap.map_to_local(next_tile))
 						global_position = targetpos  
 						await get_tree().create_timer(0.5).timeout #makes the goblin wait half a second before moving
 						moved += 1
+						current_cell = tilemap.local_to_map(tilemap.to_local(global_position))
+						
 				else:
 					pass
-		$"/root/Global".occupied_cells[current_cell] = true
+		$"/root/Global".occupied_cells[previous_cell] = true
 		attack()
+		global_position = tilemap.to_global(tilemap.map_to_local(previous_cell))
 		$"/root/Global".enemies_done += 1
 		has_action = false
 	
 	elif action == 2:
 		var current_path = tilemap.get_path_to_player( global_position ,player.global_position) 
+		current_cell = tilemap.local_to_map(tilemap.to_local(global_position))
 		var moved = 0
 		
 		if !spit_range:
@@ -115,6 +121,7 @@ func on_turn():
 							global_position = targetpos  
 							await get_tree().create_timer(0.5).timeout #makes the goblin wait half a second before moving
 							moved += 1
+							current_cell = tilemap.local_to_map(tilemap.to_local(global_position))
 	
 		$"/root/Global".occupied_cells[current_cell] = true
 		spit()

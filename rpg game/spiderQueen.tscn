@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://cdykkwv73jsl7"]
+
+[ext_resource type="Texture2D" uid="uid://bmn8w4h2gsts5" path="res://spider.png" id="1_hg1jj"]
+[ext_resource type="Script" uid="uid://ksfpk76eu6vo" path="res://spider_queen.gd" id="1_qj6sy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qf0rr"]
+size = Vector2(77, 72)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qrebf"]
+size = Vector2(690, 735)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1yt70"]
+size = Vector2(420.5, 439)
+
+[node name="Spiderqueen" type="Area2D" unique_id=393377099 groups=["enemy"]]
+script = ExtResource("1_qj6sy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=871706643]
+position = Vector2(1.5, 4)
+shape = SubResource("RectangleShape2D_qf0rr")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=63891610]
+texture_filter = 1
+scale = Vector2(8, 8)
+texture = ExtResource("1_hg1jj")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1519085714]
+
+[node name="detection range" type="CollisionShape2D" parent="Area2D" unique_id=1527022768]
+position = Vector2(3, 9)
+shape = SubResource("RectangleShape2D_qrebf")
+
+[node name="attack_range" type="Area2D" parent="." unique_id=767594598]
+
+[node name="attack_range" type="CollisionShape2D" parent="attack_range" unique_id=1066310546]
+position = Vector2(2, 5)
+shape = SubResource("RectangleShape2D_1yt70")
+
+[node name="hp_display" type="Label" parent="." unique_id=1071721591]
+offset_left = -23.0
+offset_top = -78.0
+offset_right = 40.0
+offset_bottom = -20.0
+theme_override_font_sizes/font_size = 24
+text = "16 hp"
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="area_exited" from="Area2D" to="." method="_on_area_2d_area_exited"]
+[connection signal="area_entered" from="attack_range" to="." method="_on_attack_range_area_entered"]
+[connection signal="area_exited" from="attack_range" to="." method="_on_attack_range_area_exited"]

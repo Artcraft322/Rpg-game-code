@@ -79,6 +79,7 @@ func on_turn():
 						global_position = targetpos  
 						await get_tree().create_timer(0.5).timeout #makes the goblin wait half a second before moving
 						moved += 1
+						current_cell = tilemap.local_to_map(tilemap.to_local(global_position))
 				else:
 					pass
 		$"/root/Global".occupied_cells[current_cell] = true
